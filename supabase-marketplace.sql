@@ -66,7 +66,7 @@ using (seller_id in (select id from public.sellers where user_id=auth.uid()) or 
 with check (public.current_user_role()='admin' or (seller_id in (select id from public.sellers where user_id=auth.uid()) and approval_status='pending' and active=false));
 grant select,insert,update on public.profiles,public.sellers to authenticated;
 grant select on public.products to anon,authenticated;
-grant insert,update on public.products to authenticated;
+grant insert,update,delete on public.products to authenticated;
 insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('seller-products','seller-products',true,5242880,array['image/jpeg','image/png','image/webp'])
 on conflict(id) do nothing;
