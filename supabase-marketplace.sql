@@ -37,7 +37,7 @@ with check (id=auth.uid() and role in ('customer','seller'));
 create or replace function public.protect_profile_role()
 returns trigger language plpgsql security definer set search_path=public
 as $ begin
- if old.role is distinct from new.role and public.current_user_role() <> 'admin' then
+ if old.role is distinct from new.role and auth.uid() is not null and public.current_user_role() <> 'admin' then
   raise exception 'Only an administrator can change account roles';
  end if;
  return new;
@@ -79,3 +79,9 @@ and exists(select 1 from public.profiles where id=auth.uid() and role='seller'))
 
 create policy "seller delete own pending products" on public.products for delete to authenticated
 using (seller_id in (select id from public.sellers where user_id=auth.uid()) and approval_status='pending' and active=false);
+
+-- After the owner has created a seller account and confirmed its email,
+-- replace OWNER_EMAIL with that exact email and run this once in SQL Editor:
+-- update public.profiles set role='admin'
+-- where id=(select id from auth.users where email='OWNER_EMAIL');
+-- Admin review dashboard: /admin.html
