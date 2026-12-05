@@ -33,7 +33,23 @@ const items=[
 [6,'beauty','عطر بنفحات ناعمة','Soft Notes Fragrance',890,1050,'https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=700&q=80','اختيارنا'],
 [7,'accessories','ساعة بتفاصيل ذهبية','Golden Detail Watch',1250,1490,'https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80','مميز'],
 [8,'lifestyle','قطعة ديكور للمنزل','Home Decor Piece',760,920,'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=700&q=80','جديد']];
+const SUPABASE_URL='https://cnrpialsgpkeowqybmur.supabase.co';
+const SUPABASE_PUBLIC_KEY='sb_publishable__vGDkXenHxwVBGUtCIjyNg_TjLjt-AZ';
 let cart=JSON.parse(localStorage.getItem('velnora-cart')||'[]'),filter='all',en=false;
+async function loadStoreProducts(){
+ try{
+  const response=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,category,price,image_url,stock,active&active=eq.true&order=created_at.desc',{
+   headers:{'apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY}
+  });
+  if(!response.ok) throw new Error('تعذر تحميل المنتجات');
+  const rows=await response.json();
+  if(rows.length){
+   const categoryMap={'fashion':'fashion','أزياء':'fashion','ملابس':'fashion','beauty':'beauty','جمال':'beauty','accessories':'accessories','إكسسوارات':'accessories','lifestyle':'lifestyle','أسلوب الحياة':'lifestyle'};
+   items=rows.map((p,index)=>[Number(p.id),categoryMap[p.category]||'lifestyle',p.name,p.name,Number(p.price)||0,Number(p.price)||0,p.image_url||'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=700&q=80','متاح الآن']);
+   render();renderCart();
+  }
+ }catch(error){console.warn('VELNORA database connection:',error);toast('تعذر تحميل المنتجات الآن؛ نعرض المنتجات التجريبية');}
+}
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString(en?'en-US':'ar-EG')+(en?' EGP':' ج.م');
 function render(){let q=$('search').value.trim().toLowerCase(),list=items.filter(p=>(filter==='all'||p[1]===filter)&&(!q||(p[2]+' '+p[3]).toLowerCase().includes(q)));$('grid').innerHTML=list.length?list.map(p=>'<article class="card"><div class="photo"><img loading="lazy" src="'+p[6]+'" alt="'+p[2]+'"><span class="tag">'+p[7]+'</span></div><div class="info"><span class="type">'+({fashion:'الأزياء',beauty:'الجمال والعناية',accessories:'الإكسسوارات',lifestyle:'أسلوب الحياة'}[p[1]])+'</span><h3>'+p[2]+'</h3><div class="price">'+fmt(p[4])+' <span class="old">'+fmt(p[5])+'</span></div><button class="add" onclick="add('+p[0]+')">أضف إلى الحقيبة +</button></div></article>').join(''):'<p>لا توجد منتجات مطابقة.</p>'}
 function save(){localStorage.setItem('velnora-cart',JSON.stringify(cart));renderCart()}
