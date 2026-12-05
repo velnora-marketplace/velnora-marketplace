@@ -34,6 +34,17 @@ create policy "profile own read" on public.profiles for select to authenticated
 using (id=auth.uid() or public.current_user_role()='admin');
 create policy "profile self create" on public.profiles for insert to authenticated
 with check (id=auth.uid() and role in ('customer','seller'));
+create or replace function public.protect_profile_role()
+returns trigger language plpgsql security definer set search_path=public
+as $ begin
+ if old.role is distinct from new.role and public.current_user_role() <> 'admin' then
+  raise exception 'Only an administrator can change account roles';
+ end if;
+ return new;
+end $;
+drop trigger if exists protect_profile_role_trigger on public.profiles;
+create trigger protect_profile_role_trigger before update on public.profiles
+for each row execute function public.protect_profile_role();
 create policy "profile self update" on public.profiles for update to authenticated
 using (id=auth.uid() or public.current_user_role()='admin')
 with check (id=auth.uid() or public.current_user_role()='admin');
@@ -65,3 +76,6 @@ create policy "seller images public read" on storage.objects for select to anon,
 create policy "seller images upload own" on storage.objects for insert to authenticated
 with check(bucket_id='seller-products' and (storage.foldername(name))[1]=auth.uid()::text
 and exists(select 1 from public.profiles where id=auth.uid() and role='seller'));
+
+create policy "seller delete own pending products" on public.products for delete to authenticated
+using (seller_id in (select id from public.sellers where user_id=auth.uid()) and approval_status='pending' and active=false);
