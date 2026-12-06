@@ -15,6 +15,7 @@ module.exports = async function handler(req, res) {
     const [products, sellers] = await Promise.all([productsResponse.json(), sellersResponse.json()]);
     const urls = [
       { loc: SITE + '/', priority: '1.0', changefreq: 'daily' },
+      { loc: SITE + '/about.html', priority: '0.5', changefreq: 'monthly' },
       ...products.map(p => ({ loc: SITE + '/product.html?id=' + encodeURIComponent(p.id), priority: '0.8', changefreq: 'daily', lastmod: p.updated_at || p.created_at })),
       ...sellers.map(s => ({ loc: SITE + '/store.html?id=' + encodeURIComponent(s.id), priority: '0.6', changefreq: 'weekly' }))
     ];
