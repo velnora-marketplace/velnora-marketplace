@@ -55,9 +55,7 @@ else showAccount();
  const key='vn_visitor_id_v1';
  let id=localStorage.getItem(key);
  if(!id){id=crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2));localStorage.setItem(key,id)}
- const endpoint='https://cnrpialsgpkeowqybmur.supabase.co/rest/v1/rpc/track_site_visitor';
- const publicKey='sb_publishable__vGDkXenHxwVBGUtCIjyNg_TjLjt-AZ';
- const ping=()=>fetch(endpoint,{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+publicKey,'Content-Type':'application/json'},body:JSON.stringify({p_visitor_id:id}),keepalive:true}).catch(()=>{});
+ const ping=()=>fetch('/api/track-visitor',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitor_id:id}),keepalive:true}).catch(()=>{});
  ping();setInterval(ping,60000);
 }catch(e){} })();
 </script></body></html>
