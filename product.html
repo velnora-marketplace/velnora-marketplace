@@ -22,7 +22,7 @@ h1{font:normal clamp(32px,4vw,49px)/1.25 Georgia,Arial;margin:18px 0}
 .desc{font-size:14px;line-height:2.1;color:#716b61;white-space:pre-line}
 .stock{font-size:12px;color:#777;margin:22px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .actions{display:flex;gap:10px;margin-top:22px}.add{flex:1;border:0;background:var(--ink);color:white;padding:17px}.wish{width:54px;border:1px solid var(--line);background:white;font-size:22px}.wish.active{color:#a27b3e;background:#f7f1e5}
-.note{font-size:11px;line-height:1.9;color:#888;margin-top:16px}
+.note{font-size:11px;line-height:1.9;color:#888;margin-top:16px}.reviews{margin:70px 0 30px;padding:28px;border:1px solid var(--line);background:#fff}.reviewSummary{display:flex;align-items:center;gap:12px;margin:12px 0 24px}.reviewScore{font-size:38px;color:#9a7a45;font-weight:bold}.stars{color:#b18a4e;letter-spacing:2px}.reviewCard{border-top:1px solid var(--line);padding:18px 0}.reviewCard p{line-height:1.9;color:#5f5a52;font-size:13px;white-space:pre-wrap}.reviewForm{background:var(--paper);padding:18px;margin-top:24px}.reviewForm input,.reviewForm textarea,.reviewForm select{width:100%;padding:12px;margin:7px 0;border:1px solid var(--line);font:inherit}.reviewForm button{background:var(--ink);color:#fff;border:0;padding:13px 18px}.reviewHint{font-size:12px;color:#777;line-height:1.8}
 .related{margin:90px 0 60px}.related h2{font:normal 30px Georgia,Arial}.relatedGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .tile img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--paper)}.tile strong{display:block;font-size:13px;margin:10px 0}.tile small{color:#8b6b39}
 footer{background:var(--ink);color:#c9c2b4;text-align:center;padding:28px;font-size:11px}
@@ -34,7 +34,7 @@ footer{background:var(--ink);color:#c9c2b4;text-align:center;padding:28px;font-s
 <main><div class="crumb"><a href="/">الرئيسية</a> / <a href="/#products">المنتجات</a> / <span id="crumbName">تفاصيل المنتج</span></div>
 <section class="product"><div class="gallery"><img id="photo" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85" alt="صورة المنتج"></div>
 <div class="info"><span class="eyebrow">THE VELNORA EDIT</span><h1 id="name">جارٍ تحميل المنتج...</h1><div class="price" id="price"></div><p class="desc" id="description">لحظات ونظهر لك تفاصيل المنتج.</p><div class="stock" id="stock"></div><div class="actions"><button class="add" id="add" disabled>جارٍ التحميل...</button><button class="wish" id="wish" aria-label="إضافة للمفضلة">♡</button></div><p class="note">تختلف مدة التوصيل حسب المحافظة. الدفع عند الاستلام متاح، وتظهر خيارات الدفع المتاحة عند إتمام الطلب.</p></div></section>
-<section class="related"><span class="eyebrow">YOU MAY ALSO LIKE</span><h2>قد يعجبك أيضًا</h2><div class="relatedGrid" id="related"></div></section>
+<section class="reviews" id="reviews"><span class="eyebrow">REAL CUSTOMER FEEDBACK</span><h2 style="font:normal 30px Georgia,Arial;margin:12px 0">تقييمات العملاء</h2><div id="reviewSummary" class="reviewSummary"><span class="reviewHint">جارٍ تحميل التقييمات...</span></div><div id="reviewList"></div><div class="reviewForm"><h3 style="margin:0 0 8px">شاركنا تجربتك</h3><div id="reviewAuthHint" class="reviewHint">يمكن للعملاء الذين استلموا المنتج تقييمه بعد تسجيل الدخول.</div><form id="reviewForm" class="hidden"><label for="reviewOrder">الطلب الذي استلمت فيه المنتج</label><select id="reviewOrder" required></select><label for="reviewRating">تقييمك</label><select id="reviewRating" required><option value="5">★★★★★ ممتاز</option><option value="4">★★★★ جيد جدًا</option><option value="3">★★★ جيد</option><option value="2">★★ يحتاج تحسين</option><option value="1">★ غير مرضٍ</option></select><input id="reviewTitle" maxlength="100" placeholder="عنوان مختصر (اختياري)"><textarea id="reviewBody" rows="4" minlength="10" maxlength="1500" required placeholder="اكتب تجربتك مع المنتج (10 أحرف على الأقل)"></textarea><button type="submit">إرسال التقييم للمراجعة</button></form><div id="reviewMessage" class="reviewHint" role="status"></div></div></section><section class="related"><span class="eyebrow">YOU MAY ALSO LIKE</span><h2>قد يعجبك أيضًا</h2><div class="relatedGrid" id="related"></div></section>
 </main><footer>© 2026 VELNORA · جميع الحقوق محفوظة</footer>
 <script>
 const SUPABASE_URL='https://cnrpialsgpkeowqybmur.supabase.co';
@@ -46,11 +46,58 @@ function updateProductSEO(p){const title=p.name+' | VELNORA';const desc=(p.descr
 const headers={'apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY};
 function categoryName(c){return ({fashion:'الأزياء',beauty:'الجمال والعناية',accessories:'الإكسسوارات',lifestyle:'أسلوب الحياة','أزياء':'الأزياء','جمال':'الجمال والعناية','إكسسوارات':'الإكسسوارات'})[c]||'أسلوب الحياة'}
 function readList(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
+function safeText(v){const map={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};return String(v??'').replace(/[&<>"']/g,ch=>map[ch])}
+const REVIEW_SESSION_KEY='velnora-auth-session';
+function getReviewSession(){try{return JSON.parse(localStorage.getItem(REVIEW_SESSION_KEY)||'null')}catch{return null}}
 function setWish(){const list=readList('velnora-wishlist');$('wish').classList.toggle('active',list.includes(product.id));$('wish').textContent=list.includes(product.id)?'♥':'♡'}
 $('wish').onclick=()=>{if(!product)return;let list=readList('velnora-wishlist');list=list.includes(product.id)?list.filter(x=>x!==product.id):[...list,product.id];localStorage.setItem('velnora-wishlist',JSON.stringify(list));setWish()};
 $('add').onclick=()=>{if(!product||Number(product.stock)<1)return;let cart=readList('velnora-cart');const line=cart.find(x=>Number(x.id)===product.id);if(line){if(line.qty>=Number(product.stock)){alert('وصلت للكمية المتاحة');return}line.qty++}else cart.push({id:product.id,qty:1});localStorage.setItem('velnora-cart',JSON.stringify(cart));$('add').textContent='تمت الإضافة ✓';setTimeout(()=>$('add').textContent='أضف إلى الحقيبة',1500)};
 async function load(){if(!id){$('productRobots').content='noindex,follow';$('name').textContent='المنتج غير محدد';$('description').textContent='ارجع للمتجر واختر المنتج الذي تريد عرضه.';return}
-try{const res=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,category,price,sale_price,sale_starts_at,sale_ends_at,image_url,stock,active&id=eq.'+id+'&active=eq.true&approval_status=eq.approved',{headers});if(!res.ok)throw Error('load');const rows=await res.json();if(!rows.length)throw Error('missing');product=rows[0];$('name').textContent=product.name;$('crumbName').textContent=product.name;$('photo').src=product.image_url||$('photo').src;$('photo').alt=product.name;const liveSale=saleInfo(product);$('price').innerHTML=liveSale!==null?'<span style="color:#a33">'+fmt(liveSale)+'</span> <small style="color:#888;text-decoration:line-through;font-size:14px;margin-inline-start:8px">'+fmt(product.price)+'</small>':'<span>'+fmt(product.price)+'</span>';$('description').textContent=product.description||'منتج مختار بعناية من بائعي VELNORA.';$('stock').textContent=Number(product.stock)>0?'متاح الآن · '+Number(product.stock)+' قطعة':'نفد من المخزون';$('add').disabled=Number(product.stock)<1;$('add').textContent=Number(product.stock)>0?'أضف إلى الحقيبة':'غير متاح حاليًا';setWish();updateProductSEO(product);await loadRelated(product)}catch(e){$('productRobots').content='noindex,follow';$('name').textContent='المنتج غير متاح حاليًا';$('description').textContent='قد يكون المنتج غير منشور أو لم يعد متاحًا. يمكنك العودة للمتجر لمشاهدة باقي المنتجات.';$('stock').textContent='';$('add').style.display='none'}}
+try{const res=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,category,price,sale_price,sale_starts_at,sale_ends_at,image_url,stock,active&id=eq.'+id+'&active=eq.true&approval_status=eq.approved',{headers});if(!res.ok)throw Error('load');const rows=await res.json();if(!rows.length)throw Error('missing');product=rows[0];$('name').textContent=product.name;$('crumbName').textContent=product.name;$('photo').src=product.image_url||$('photo').src;$('photo').alt=product.name;const liveSale=saleInfo(product);$('price').innerHTML=liveSale!==null?'<span style="color:#a33">'+fmt(liveSale)+'</span> <small style="color:#888;text-decoration:line-through;font-size:14px;margin-inline-start:8px">'+fmt(product.price)+'</small>':'<span>'+fmt(product.price)+'</span>';$('description').textContent=product.description||'منتج مختار بعناية من بائعي VELNORA.';$('stock').textContent=Number(product.stock)>0?'متاح الآن · '+Number(product.stock)+' قطعة':'نفد من المخزون';$('add').disabled=Number(product.stock)<1;$('add').textContent=Number(product.stock)>0?'أضف إلى الحقيبة':'غير متاح حاليًا';setWish();updateProductSEO(product);await Promise.all([loadRelated(product),loadReviews(),setupReviewForm()])}catch(e){$('productRobots').content='noindex,follow';$('name').textContent='المنتج غير متاح حاليًا';$('description').textContent='قد يكون المنتج غير منشور أو لم يعد متاحًا. يمكنك العودة للمتجر لمشاهدة باقي المنتجات.';$('stock').textContent='';$('add').style.display='none'}}
+async function loadReviews(){
+ const summary=$('reviewSummary'),list=$('reviewList');
+ try{
+  const r=await fetch(SUPABASE_URL+'/rest/v1/product_reviews?select=id,rating,title,body,created_at&product_id=eq.'+product.id+'&status=eq.approved&order=created_at.desc&limit=50',{headers});
+  if(!r.ok)throw Error('reviews');
+  const rows=await r.json(),avg=rows.length?rows.reduce((s,x)=>s+Number(x.rating),0)/rows.length:0;
+  summary.innerHTML=rows.length?'<span class="reviewScore">'+avg.toFixed(1)+'</span><div><div class="stars">'+('★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg)))+'</div><small class="reviewHint">'+rows.length+' تقييم معتمد</small></div>':'<span class="reviewHint">لا توجد تقييمات منشورة بعد. كن أول من يشارك تجربته بعد استلام المنتج.</span>';
+  list.innerHTML=rows.map(x=>'<article class="reviewCard"><div class="stars">'+('★'.repeat(Number(x.rating))+'☆'.repeat(5-Number(x.rating)))+'</div><strong>'+safeText(x.title||'تجربة عميل')+'</strong><small class="reviewHint"> · '+new Date(x.created_at).toLocaleDateString('ar-EG')+'</small><p>'+safeText(x.body)+'</p></article>').join('');
+ }catch(e){summary.textContent='تعذر تحميل التقييمات حاليًا.';list.innerHTML=''}
+}
+async function setupReviewForm(){
+ const session=getReviewSession(),form=$('reviewForm'),hint=$('reviewAuthHint');
+ if(!session?.access_token){hint.innerHTML='سجّل الدخول من <a href="customer.html" style="text-decoration:underline">حسابك</a>، ثم يمكنك تقييم المنتج بعد استلامه.';return}
+ try{
+  const h={apikey:SUPABASE_PUBLIC_KEY,Authorization:'Bearer '+session.access_token};
+  const r=await fetch(SUPABASE_URL+'/rest/v1/orders?select=id,created_at&status=eq.delivered&order=created_at.desc',{headers:h});
+  if(!r.ok)throw Error('orders');
+  const orders=await r.json();
+  if(!orders.length){hint.textContent='سيظهر نموذج التقييم بعد استلام طلب يحتوي على هذا المنتج.';return}
+  const ids=orders.map(o=>o.id);
+  const ir=await fetch(SUPABASE_URL+'/rest/v1/order_items?select=order_id,product_id&product_id=eq.'+product.id+'&order_id=in.('+ids.join(',')+')',{headers:h});
+  if(!ir.ok)throw Error('items');
+  const eligible=await ir.json();
+  if(!eligible.length){hint.textContent='يمكنك تقييم المنتج بعد استلام طلب يحتوي عليه.';return}
+  const rr=await fetch(SUPABASE_URL+'/rest/v1/product_reviews?select=order_id&product_id=eq.'+product.id+'&user_id=eq.'+encodeURIComponent(session.user.id),{headers:h});
+  const already=rr.ok?await rr.json():[];
+  const available=eligible.filter(x=>!already.some(a=>Number(a.order_id)===Number(x.order_id)));
+  if(!available.length){hint.textContent='شكرًا لك! سبق أن قيّمت هذا المنتج في كل طلباتك المستلمة.';return}
+  const byId=new Map(orders.map(o=>[Number(o.id),o]));
+  $('reviewOrder').innerHTML=available.map(x=>{const o=byId.get(Number(x.order_id));return '<option value="'+Number(x.order_id)+'">طلب #'+Number(x.order_id)+' · '+new Date(o.created_at).toLocaleDateString('ar-EG')+'</option>'}).join('');
+  hint.textContent='تم التحقق من طلباتك المستلمة. تقييمك سيظهر بعد مراجعته.';
+  form.classList.remove('hidden');
+ }catch(e){hint.textContent='تعذر التحقق من أهلية التقييم. حاول مرة أخرى لاحقًا.'}
+}
+$('reviewForm').onsubmit=async e=>{
+ e.preventDefault();const session=getReviewSession();
+ if(!session?.access_token){$('reviewMessage').textContent='انتهت جلستك. سجّل الدخول مرة أخرى.';return}
+ const btn=e.submitter;btn.disabled=true;$('reviewMessage').textContent='جارٍ إرسال تقييمك...';
+ try{
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rpc/submit_product_review',{method:'POST',headers:{apikey:SUPABASE_PUBLIC_KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},body:JSON.stringify({p_product_id:product.id,p_order_id:Number($('reviewOrder').value),p_rating:Number($('reviewRating').value),p_title:$('reviewTitle').value.trim(),p_body:$('reviewBody').value.trim()})});
+  const d=await r.text();if(!r.ok){let err;try{err=JSON.parse(d)}catch{}throw Error(err?.message||'تعذر إرسال التقييم')}
+  e.target.reset();$('reviewMessage').textContent='وصل تقييمك بنجاح، وسيظهر بعد مراجعة الإدارة.';$('reviewForm').classList.add('hidden');$('reviewAuthHint').textContent='شكرًا لمشاركتك تجربتك.';
+ }catch(err){$('reviewMessage').textContent=err.message}finally{btn.disabled=false}
+};
 async function loadRelated(p){try{const res=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,category,price,sale_price,sale_starts_at,sale_ends_at,image_url,stock&active=eq.true&approval_status=eq.approved&category=eq.'+encodeURIComponent(p.category)+'&id=neq.'+p.id+'&limit=4',{headers});if(!res.ok)return;const rows=await res.json();$('related').innerHTML=rows.map(x=>'<a class="tile" href="product.html?id='+x.id+'"><img loading="lazy" src="'+(x.image_url||'')+'" alt=""><strong>'+x.name+'</strong><small>'+(saleInfo(x)!==null?'<span style="color:#a33">'+fmt(saleInfo(x))+'</span> <s style="color:#888">'+fmt(x.price)+'</s>':fmt(x.price))+'</small></a>').join('')||'<p>سنضيف المزيد من الاختيارات قريبًا.</p>'}catch(e){}}
 load();
 </script></body></html>
