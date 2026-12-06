@@ -58,7 +58,7 @@ try{const res=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,descrip
 async function loadReviews(){
  const summary=$('reviewSummary'),list=$('reviewList');
  try{
-  const r=await fetch(SUPABASE_URL+'/rest/v1/product_reviews?select=id,rating,title,body,created_at&product_id=eq.'+product.id+'&status=eq.approved&order=created_at.desc&limit=50',{headers});
+  const r=await fetch(SUPABASE_URL+'/rest/v1/product_reviews?select=id,rating,title,body,photo_url,created_at&product_id=eq.'+product.id+'&status=eq.approved&order=created_at.desc&limit=50',{headers});
   if(!r.ok)throw Error('reviews');
   const rows=await r.json(),avg=rows.length?rows.reduce((s,x)=>s+Number(x.rating),0)/rows.length:0;
   const ld=$('productJsonLd');if(ld){try{const data=JSON.parse(ld.textContent);if(rows.length)data.aggregateRating={'@type':'AggregateRating',ratingValue:avg.toFixed(1),reviewCount:rows.length};else delete data.aggregateRating;ld.textContent=JSON.stringify(data)}catch(e){}}
