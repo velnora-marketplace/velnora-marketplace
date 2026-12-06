@@ -50,4 +50,14 @@ const hash=new URLSearchParams(location.hash.replace(/^#/,''));
 if(hash.get('type')==='recovery'&&hash.get('access_token')){session={access_token:hash.get('access_token'),refresh_token:hash.get('refresh_token')||null};localStorage.setItem(SESSION_KEY,JSON.stringify(session));history.replaceState(null,'',location.pathname+'?recovery=1')}
 if(new URLSearchParams(location.search).get('recovery')==='1'){$('authPanel').classList.remove('hidden');$('accountPanel').classList.add('hidden');$('resetPasswordForm').classList.remove('hidden');$('forgotPassword').classList.add('hidden');$('authForm').classList.add('hidden');$('loginTab').classList.add('hidden');$('signupTab').classList.add('hidden');msg('أدخل كلمة المرور الجديدة لحسابك.')}
 else showAccount();
+</script><script>
+(()=>{try{
+ const key='vn_visitor_id_v1';
+ let id=localStorage.getItem(key);
+ if(!id){id=crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2));localStorage.setItem(key,id)}
+ const endpoint='https://cnrpialsgpkeowqybmur.supabase.co/rest/v1/rpc/track_site_visitor';
+ const publicKey='sb_publishable__vGDkXenHxwVBGUtCIjyNg_TjLjt-AZ';
+ const ping=()=>fetch(endpoint,{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+publicKey,'Content-Type':'application/json'},body:JSON.stringify({p_visitor_id:id}),keepalive:true}).catch(()=>{});
+ ping();setInterval(ping,60000);
+}catch(e){} })();
 </script></body></html>
