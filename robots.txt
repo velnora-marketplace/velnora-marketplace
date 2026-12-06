@@ -1,5 +1,3 @@
 User-agent: *
 Allow: /
-Disallow: /admin.html
-Disallow: /customer.html
 Sitemap: https://velnora-marketplace.vercel.app/api/sitemap
