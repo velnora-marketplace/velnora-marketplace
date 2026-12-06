@@ -22,7 +22,7 @@ function visitorList(items,labeler,empty){if(!Array.isArray(items)||!items.lengt
 function countryArabic(code){try{return new Intl.DisplayNames(['ar'],{type:'region'}).of(code)||code}catch(e){return code}}
 function egyptGovernorate(code){const names={C:'القاهرة',GZ:'الجيزة',ALX:'الإسكندرية',DK:'الدقهلية',BH:'البحيرة',GH:'الغربية',MNF:'المنوفية',KFS:'كفر الشيخ',SHR:'الشرقية',IS:'الإسماعيلية',SUZ:'السويس',PTS:'بورسعيد',DT:'دمياط',FYM:'الفيوم',BNS:'بني سويف',MN:'المنيا',ASY:'أسيوط',SHG:'سوهاج',QN:'قنا',LX:'الأقصر',ASN:'أسوان',MT:'مطروح',WAD:'الوادي الجديد',SIN:'شمال سيناء',SIS:'جنوب سيناء',BA:'البحر الأحمر'};return names[String(code||'').toUpperCase()]||('رمز المنطقة: '+code)}
 
-const healthChecks=[{name:'قاعدة بيانات المنتجات',path:'/rest/v1/products?select=id&limit=1'},{name:'الطلبات',path:'/rest/v1/orders?select=id&limit=1'},{name:'حسابات المتاجر',path:'/rest/v1/sellers?select=id&limit=1'},{name:'رسائل دعم العملاء',path:'/rest/v1/support_messages?select=id&limit=1'}];
+const healthCheckNames=['الموقع الإلكتروني','قاعدة بيانات المنتجات','الطلبات','حسابات المتاجر','رسائل دعم العملاء'];
 let healthState={},healthAlerts=[],healthLastCheck=null;
 function renderHealth(){
  const keys=Object.keys(healthState),bad=keys.filter(k=>!healthState[k].ok),unread=healthAlerts.filter(a=>!a.read).length;
@@ -33,8 +33,15 @@ function renderHealth(){
 }
 async function runHealthChecks(){
  if(!$('dash')||$('dash').classList.contains('hidden'))return;
- const checks=await Promise.all(healthChecks.map(async item=>{try{await api(item.path);return {name:item.name,ok:true,detail:'الخدمة تستجيب بشكل طبيعي.'}}catch(e){return {name:item.name,ok:false,detail:e.message||'فشل الاتصال بالخدمة.'}}}));
- try{const r=await fetch('/api/track-visitor',{method:'OPTIONS',cache:'no-store'});checks.push({name:'واجهة تتبع الزيارات',ok:r.status!==404&&r.status!==500,detail:r.status===404?'مسار الخدمة غير موجود.':'استجابة المسار: '+r.status})}catch(e){checks.push({name:'واجهة تتبع الزيارات',ok:false,detail:'تعذر الوصول إلى واجهة الخدمة.'})}
+ const checks=[];
+ try{const site=await fetch('/?health_check='+Date.now(),{method:'GET',cache:'no-store'});checks.push({name:'الموقع الإلكتروني',ok:site.ok,detail:site.ok?'الصفحة الرئيسية تستجيب بشكل طبيعي.':'الموقع أعاد حالة HTTP '+site.status})}
+ catch(e){checks.push({name:'الموقع الإلكتروني',ok:false,detail:'تعذر الوصول إلى الصفحة الرئيسية.'})}
+ try{
+  const response=await fetch('/api/health',{method:'GET',headers:{Authorization:'Bearer '+token},cache:'no-store'});
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok)throw Error(data.error||'فشل فحص الخدمات (HTTP '+response.status+').');
+  (data.checks||[]).forEach(x=>checks.push({name:x.name,ok:!!x.ok,detail:x.detail|| (x.ok?'الخدمة تعمل.':'الخدمة لا تستجيب.')}));
+ }catch(e){healthCheckNames.slice(1).forEach(name=>checks.push({name,ok:false,detail:e.message||'تعذر الوصول إلى خدمة الفحص.'}))}
  const now=new Date();
  for(const item of checks){const prev=healthState[item.name];if(prev&&prev.ok!==item.ok){healthAlerts.unshift({name:item.name,ok:item.ok,detail:item.detail,at:now,read:false})}else if(!prev&&!item.ok){healthAlerts.unshift({name:item.name,ok:false,detail:item.detail,at:now,read:false})}healthState[item.name]={ok:item.ok,detail:item.detail}}
  healthAlerts=healthAlerts.slice(0,50);healthLastCheck=now;renderHealth();
