@@ -20,6 +20,7 @@ module.exports = async function handler(req, res) {
     // We intentionally do not store the IP address or precise coordinates.
     const countryCode = String(req.headers["x-vercel-ip-country"] || "").slice(0, 2).toUpperCase() || null;
     const regionCode = String(req.headers["x-vercel-ip-country-region"] || "").slice(0, 3).toUpperCase() || null;
+    const lastPage = typeof body.last_page === "string" && /^\/[a-zA-Z0-9_./-]{0,170}$/.test(body.last_page) ? body.last_page : null;
 
     const response = await fetch(SUPABASE_URL + "/rest/v1/rpc/track_site_visitor", {
       method: "POST",
@@ -31,7 +32,8 @@ module.exports = async function handler(req, res) {
       body: JSON.stringify({
         p_visitor_id: visitorId,
         p_country_code: countryCode,
-        p_region_code: regionCode
+        p_region_code: regionCode,
+        p_last_page: lastPage
       })
     });
 
