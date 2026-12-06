@@ -216,7 +216,7 @@ let wishlist=JSON.parse(localStorage.getItem('velnora-wishlist')||'[]'),quickPro
 async function loadStoreProducts(){
  $('grid').innerHTML='<p style="grid-column:1/-1;text-align:center;padding:35px;color:#777">جارٍ تحميل المنتجات المعتمدة من VELNORA...</p>';
  try{
-  const response=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,category,price,sale_price,sale_starts_at,sale_ends_at,image_url,stock,active,seller_id&active=eq.true&order=created_at.desc',{
+  const response=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,category,price,sale_price,sale_starts_at,sale_ends_at,image_url,stock,active,seller_id&active=eq.true&approval_status=eq.approved&order=created_at.desc',{
    headers:{'apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY}
   });
   if(!response.ok){const detail=await response.text();throw new Error('تعذر تحميل المنتجات ('+response.status+'): '+detail.slice(0,160));}
