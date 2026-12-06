@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191916"><title>تفاصيل المنتج | VELNORA</title>
+<style>
+:root{--ink:#191916;--gold:#b99a63;--paper:#f5f2eb;--line:#e6dfd2}
+*{box-sizing:border-box}body{margin:0;background:#fffefa;color:var(--ink);font-family:Arial,Tahoma,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+.top{background:var(--ink);color:#e9d8b7;text-align:center;padding:10px;font-size:11px;letter-spacing:.5px}
+header{height:76px;padding:0 clamp(18px,6vw,90px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#fffefa}
+.logo{font: bold 29px Georgia,serif;letter-spacing:4px}.logo b{color:var(--gold)}
+.headlinks{display:flex;gap:22px;font-size:12px}.bag{border:1px solid var(--line);background:white;padding:11px 16px}
+main{max-width:1220px;margin:28px auto;padding:0 22px}
+.crumb{font-size:11px;color:#8b8376;margin:18px 0 28px}
+.product{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,85px);align-items:start}
+.gallery{background:var(--paper);position:sticky;top:20px}
+.gallery img{width:100%;height:min(68vw,680px);max-height:680px;object-fit:cover;display:block}
+.info{padding:20px 0}.eyebrow{font-size:10px;letter-spacing:3px;color:#9a7a45;font-weight:bold}
+h1{font:normal clamp(32px,4vw,49px)/1.25 Georgia,Arial;margin:18px 0}
+.price{font-size:23px;color:#8b6b39;font-weight:bold;margin:20px 0}
+.desc{font-size:14px;line-height:2.1;color:#716b61;white-space:pre-line}
+.stock{font-size:12px;color:#777;margin:22px 0;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.actions{display:flex;gap:10px;margin-top:22px}.add{flex:1;border:0;background:var(--ink);color:white;padding:17px}.wish{width:54px;border:1px solid var(--line);background:white;font-size:22px}.wish.active{color:#a27b3e;background:#f7f1e5}
+.note{font-size:11px;line-height:1.9;color:#888;margin-top:16px}
+.related{margin:90px 0 60px}.related h2{font:normal 30px Georgia,Arial}.relatedGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile img{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--paper)}.tile strong{display:block;font-size:13px;margin:10px 0}.tile small{color:#8b6b39}
+footer{background:var(--ink);color:#c9c2b4;text-align:center;padding:28px;font-size:11px}
+@media(max-width:760px){header{height:64px}.headlinks{display:none}.product{grid-template-columns:1fr;gap:10px}.gallery{position:static}.gallery img{height:105vw;max-height:520px}.info{padding:18px 2px}.relatedGrid{grid-template-columns:repeat(2,1fr);gap:14px}.related{margin-top:60px}}
+</style></head>
+<body>
+<div class="top">VELNORA · اختيارات تعبر عنك</div>
+<header><a class="logo" href="/">VELNORA<b>.</b></a><nav class="headlinks"><a href="/#categories">الأقسام</a><a href="/#products">تسوّق الآن</a><a href="/seller.html">بيع على VELNORA</a></nav><button class="bag" onclick="location.href='/?openCart=1'">حقيبة التسوق</button></header>
+<main><div class="crumb"><a href="/">الرئيسية</a> / <a href="/#products">المنتجات</a> / <span id="crumbName">تفاصيل المنتج</span></div>
+<section class="product"><div class="gallery"><img id="photo" src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1000&q=85" alt="صورة المنتج"></div>
+<div class="info"><span class="eyebrow">THE VELNORA EDIT</span><h1 id="name">جارٍ تحميل المنتج...</h1><div class="price" id="price"></div><p class="desc" id="description">لحظات ونظهر لك تفاصيل المنتج.</p><div class="stock" id="stock"></div><div class="actions"><button class="add" id="add" disabled>جارٍ التحميل...</button><button class="wish" id="wish" aria-label="إضافة للمفضلة">♡</button></div><p class="note">تختلف مدة التوصيل حسب المحافظة. الدفع عند الاستلام متاح، وتظهر خيارات الدفع المتاحة عند إتمام الطلب.</p></div></section>
+<section class="related"><span class="eyebrow">YOU MAY ALSO LIKE</span><h2>قد يعجبك أيضًا</h2><div class="relatedGrid" id="related"></div></section>
+</main><footer>© 2026 VELNORA · جميع الحقوق محفوظة</footer>
+<script>
+const SUPABASE_URL='https://cnrpialsgpkeowqybmur.supabase.co';
+const SUPABASE_PUBLIC_KEY='sb_publishable__vGDkXenHxwVBGUtCIjyNg_TjLjt-AZ';
+const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('ar-EG')+' ج.م';
+const id=Number(new URLSearchParams(location.search).get('id'));let product=null;
+const headers={'apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY};
+function categoryName(c){return ({fashion:'الأزياء',beauty:'الجمال والعناية',accessories:'الإكسسوارات',lifestyle:'أسلوب الحياة','أزياء':'الأزياء','جمال':'الجمال والعناية','إكسسوارات':'الإكسسوارات'})[c]||'أسلوب الحياة'}
+function readList(k){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
+function setWish(){const list=readList('velnora-wishlist');$('wish').classList.toggle('active',list.includes(product.id));$('wish').textContent=list.includes(product.id)?'♥':'♡'}
+$('wish').onclick=()=>{if(!product)return;let list=readList('velnora-wishlist');list=list.includes(product.id)?list.filter(x=>x!==product.id):[...list,product.id];localStorage.setItem('velnora-wishlist',JSON.stringify(list));setWish()};
+$('add').onclick=()=>{if(!product||Number(product.stock)<1)return;let cart=readList('velnora-cart');const line=cart.find(x=>Number(x.id)===product.id);if(line){if(line.qty>=Number(product.stock)){alert('وصلت للكمية المتاحة');return}line.qty++}else cart.push({id:product.id,qty:1});localStorage.setItem('velnora-cart',JSON.stringify(cart));$('add').textContent='تمت الإضافة ✓';setTimeout(()=>$('add').textContent='أضف إلى الحقيبة',1500)};
+async function load(){if(!id){$('name').textContent='المنتج غير محدد';$('description').textContent='ارجع للمتجر واختر المنتج الذي تريد عرضه.';return}
+try{const res=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,description,category,price,image_url,stock,active&id=eq.'+id+'&active=eq.true',{headers});if(!res.ok)throw Error('load');const rows=await res.json();if(!rows.length)throw Error('missing');product=rows[0];$('name').textContent=product.name;$('crumbName').textContent=product.name;$('photo').src=product.image_url||$('photo').src;$('photo').alt=product.name;$('price').textContent=fmt(product.price);$('description').textContent=product.description||'منتج مختار بعناية من بائعي VELNORA.';$('stock').textContent=Number(product.stock)>0?'متاح الآن · '+Number(product.stock)+' قطعة':'نفد من المخزون';$('add').disabled=Number(product.stock)<1;$('add').textContent=Number(product.stock)>0?'أضف إلى الحقيبة':'غير متاح حاليًا';setWish();document.title=product.name+' | VELNORA';await loadRelated(product)}catch(e){$('name').textContent='المنتج غير متاح حاليًا';$('description').textContent='قد يكون المنتج غير منشور أو لم يعد متاحًا. يمكنك العودة للمتجر لمشاهدة باقي المنتجات.';$('stock').textContent='';$('add').style.display='none'}}
+async function loadRelated(p){try{const res=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,category,price,image_url,stock&active=eq.true&category=eq.'+encodeURIComponent(p.category)+'&id=neq.'+p.id+'&limit=4',{headers});if(!res.ok)return;const rows=await res.json();$('related').innerHTML=rows.map(x=>'<a class="tile" href="product.html?id='+x.id+'"><img loading="lazy" src="'+(x.image_url||'')+'" alt=""><strong>'+x.name+'</strong><small>'+fmt(x.price)+'</small></a>').join('')||'<p>سنضيف المزيد من الاختيارات قريبًا.</p>'}catch(e){}}
+load();
+</script></body></html>
