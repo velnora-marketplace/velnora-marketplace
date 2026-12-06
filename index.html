@@ -232,7 +232,7 @@ function showHeroSlide(index){
 }
 function rotateHero(){showHeroSlide(heroSlide+1)}
 
-let cart=JSON.parse(localStorage.getItem('velnora-cart')||'[]'),filter='all',en=false,dbProductsLoaded=false,saleOnly=false;
+let cart=JSON.parse(localStorage.getItem('velnora-cart')||'[]'),filter='all',en=localStorage.getItem('velnora-language')==='en',dbProductsLoaded=false,saleOnly=false;
 let wishlist=JSON.parse(localStorage.getItem('velnora-wishlist')||'[]'),quickProductId=null;
 let compareIds=[];
 
@@ -335,7 +335,26 @@ async function loadRewardsBalance(){const session=vnAccountSession();const msg=$
 $('applyRewards').onclick=()=>{const points=Number($('pointsToRedeem').value);const subtotal=cart.reduce((sum,x)=>{const p=items.find(i=>i[0]===Number(x.id));return sum+(p?p[4]*x.qty:0)},0);const couponDiscount=appliedCoupon?Math.min(subtotal,Number(appliedCoupon.discount)||0):0;const maxPoints=Math.floor(Math.max(0,subtotal-couponDiscount)*2);if(!vnAccountSession()?.access_token){$('rewardsMessage').textContent='سجّل الدخول أولًا لاستخدام نقاط المكافآت.';return;}if(!Number.isInteger(points)||points<100||points%10!==0){$('rewardsMessage').textContent='أقل استبدال 100 نقطة، ويجب أن يكون العدد من مضاعفات 10.';appliedRewardsPoints=0;renderCart();return;}if(points>rewardPointsBalance){$('rewardsMessage').textContent='رصيدك الحالي لا يكفي لهذا العدد من النقاط.';appliedRewardsPoints=0;renderCart();return;}if(points>maxPoints){$('rewardsMessage').textContent='الحد الأقصى لهذا الطلب '+maxPoints.toLocaleString('ar-EG')+' نقطة (خصم 20٪).';appliedRewardsPoints=0;renderCart();return;}appliedRewardsPoints=points;$('rewardsMessage').textContent='تم تطبيق '+points.toLocaleString('ar-EG')+' نقطة — خصم '+fmt(points/10)+'. سيتم تأكيد الرصيد عند إتمام الطلب.';renderCart();};
 $('pointsToRedeem').oninput=()=>{appliedRewardsPoints=0;renderCart();};
 $('news').onsubmit=e=>{e.preventDefault();toast('شكرًا لاشتراكك في VELNORA');e.target.reset()};
-$('lang').onclick=()=>{en=!en;document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';$('lang').textContent=en?'عربي':'EN';$('heroTitle').innerHTML=en?'Your style…<br>Your own story.':'أسلوبك…<br>حكايتك الخاصة.';$('heroDesc').textContent=en?'Discover a curated world of fashion, beauty and accessories, made to bring something special to every day.':'اكتشف تشكيلة مختارة من الأزياء والجمال والإكسسوارات، صُممت لتضيف لمسة مختلفة لكل يوم.';$('heroCta').textContent=en?'DISCOVER THE COLLECTION →':'اكتشف المجموعة ←';$('search').placeholder=en?'Search products...':'ابحث عن منتج...';render();renderCart()};
+function applyHomeLanguage(){
+ document.documentElement.lang=en?'en':'ar';document.documentElement.dir=en?'ltr':'rtl';
+ $('lang').textContent=en?'عربي':'EN';
+ $('heroTitle').innerHTML=en?'Your style…<br>Your own story.':'أسلوبك…<br>حكايتك الخاصة.';
+ $('heroDesc').textContent=en?'Discover a curated world of fashion, beauty and accessories, made to bring something special to every day.':'اكتشف تشكيلة مختارة من الأزياء والجمال والإكسسوارات، صُممت لتضيف لمسة مختلفة لكل يوم.';
+ $('heroCta').textContent=en?'DISCOVER THE COLLECTION →':'اكتشف المجموعة ←';
+ $('search').placeholder=en?'Search products...':'ابحث عن منتج...';
+ const nav=en?['Shop','Our Story','Inspiration','Contact','Sell on VELNORA','My Account']:['تسوّق الآن','قصتنا','الإلهام','تواصل معنا','بيع على VELNORA','حسابي'];
+ document.querySelectorAll('.headlinks a').forEach((a,i)=>{if(nav[i])a.textContent=nav[i]});
+ const headings=en?['Shop by category','Inspired by your world','Best Sellers','New Arrivals at VELNORA','Picks to complete your style','Find your gift at VELNORA','Our Featured Picks','Recently Viewed','Stay in the picture','Shopping Bag','Compare your picks']:['تسوّق حسب القسم','إلهام من عالمك','الأكثر مبيعًا','وصل حديثًا إلى VELNORA','اختيارات تكمل ذوقك','اختار هديتك من VELNORA','اختياراتنا المميزة','شاهدتها مؤخرًا','خليك دايمًا في الصورة','حقيبة التسوق','قارن اختياراتك'];
+ const targets=['#categories .head h2','#stories .storiesHead h2','#bestSellers h2','#newArrivals h2','#stylePicks h2','#giftSection h2','#featured h2','#recentlyViewed h2','#newsletter h2','#cartTitle','#compareModal h2'];
+ targets.forEach((sel,i)=>{const el=document.querySelector(sel);if(el&&headings[i])el.textContent=headings[i]});
+ const cats=en?['Fashion','Beauty & Care','Accessories','Lifestyle']:['الأزياء','الجمال والعناية','الإكسسوارات','أسلوب الحياة'];
+ document.querySelectorAll('.cat span').forEach((el,i)=>{if(cats[i])el.textContent=cats[i]});
+ $('bag').setAttribute('aria-label',en?'Shopping bag':'حقيبة التسوق');
+ $('favNav').setAttribute('aria-label',en?'Wishlist':'المفضلة');
+ $('find').setAttribute('aria-label',en?'Search':'بحث');
+}
+$('lang').onclick=()=>{en=!en;localStorage.setItem('velnora-language',en?'en':'ar');applyHomeLanguage();render();renderCart()};
+applyHomeLanguage();
 render();renderCart();renderWishlistCount();renderRecentlyViewed();renderCompareTray();loadRewardsBalance();
 document.querySelectorAll('.heroDot').forEach(dot=>dot.addEventListener('click',()=>showHeroSlide(Number(dot.dataset.slide))));
 if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){setInterval(rotateHero,5200);}
