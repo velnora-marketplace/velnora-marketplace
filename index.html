@@ -40,6 +40,16 @@
 @media(max-width:850px){.navlinks{display:none}.heroBox{grid-template-columns:1fr}.heroPic{min-height:300px;grid-row:1}.heroText{padding:45px 8%}.cats{grid-template-columns:repeat(2,1fr)}.cat{height:220px}.products{grid-template-columns:repeat(2,1fr)}.bannerIn{grid-template-columns:1fr}.bannerPic{min-height:260px}}
 @media(max-width:480px){.nav{height:65px}.logo{font-size:26px}.hero{padding:0 12px;margin-top:12px}.heroPic{min-height:235px}.heroText{padding:35px 23px}.hero h1{font-size:44px}.section{padding:0 13px;margin:38px auto}.head{align-items:flex-start;flex-direction:column}.head h2{font-size:30px}.cats{gap:9px}.cat{height:180px}.cat span{font-size:20px;right:13px;bottom:13px}.products{gap:9px}.photo{height:185px}.info{padding:10px}.info h3{font-size:12px}.controls input{width:100%}.filter{flex:1}.trust{padding:15px 7px 28px;font-size:10px}.trust strong{font-size:11px}.banner{padding:0 12px}.bannerText{padding:30px}.bannerText h2{font-size:33px}}
 
+/* Hero conversion polish: clear paths into the store */
+.heroActions{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:18px}
+.heroActions .cta{margin-top:0}
+.heroSecondary{display:inline-flex;align-items:center;gap:9px;color:#eee2ca;font-size:12px;padding:12px 0;border-bottom:1px solid #8d7956;transition:color .2s,border-color .2s}
+.heroSecondary:hover{color:#e2c995;border-color:#e2c995}
+.heroQuickLinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.heroQuickLinks a{font-size:10px;color:#d5cfc2;border:1px solid #ffffff35;padding:8px 12px;transition:background .2s,border-color .2s,color .2s}
+.heroQuickLinks a:hover{background:#c6a66b;color:#191916;border-color:#c6a66b}
+@media(max-width:480px){.heroActions{gap:14px}.heroQuickLinks{gap:6px;margin-top:20px}.heroQuickLinks a{font-size:9px;padding:8px 9px}}
+
 /* VELNORA storefront refresh: make the whole homepage feel intentional */
 body{background:#f3f0e9}
 .announce{background:#151512;color:#e8d8b7;padding:11px 14px;letter-spacing:.35px}
@@ -194,8 +204,8 @@ body{background:#f3f0e9}
  <span class="nySpark nySparkEnd" aria-hidden="true">✧</span>
 </div>
 <header class="nav"><a class="logo" href="#">VELNORA<b>.</b></a><nav class="navlinks"><a href="#categories">الأقسام</a><a href="#products">تسوّق الآن</a><a href="#story">قصتنا</a><a href="#stories">الإلهام</a><a href="#contact">تواصل معنا</a><a href="seller.html">بيع على VELNORA</a><a href="customer.html">حسابي</a></nav><div class="navtools"><a href="customer.html" aria-label="حسابي" title="حسابي" style="display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;font-size:18px">♙</a><button id="lang" aria-label="Change language">EN</button><button id="favNav" class="wishNav" aria-label="المفضلة">♡ <em id="wishCount">0</em></button><button id="find" aria-label="Search">⌕</button><button id="bag" aria-label="Shopping bag">♧ <span id="count">0</span></button></div></header>
-<main><section class="hero"><div class="heroBox"><div class="heroText"><span class="eyebrow">THE NEW SEASON · 2026</span><h1 id="heroTitle">أسلوبك…<br>حكايتك الخاصة.</h1><p id="heroDesc">اكتشف تشكيلة مختارة من الأزياء والجمال والإكسسوارات، صُممت لتضيف لمسة مختلفة لكل يوم.</p><a class="cta" href="#products" id="heroCta">اكتشف المجموعة ←</a></div><div class="heroPic" id="heroPic" role="img" aria-label="Fashion editorial"></div></div><div class="heroPager" id="heroPager" aria-label="اختيار العرض"><button class="heroDot active" data-slide="0" aria-label="العرض الأول"></button><button class="heroDot" data-slide="1" aria-label="العرض الثاني"></button><button class="heroDot" data-slide="2" aria-label="العرض الثالث"></button><span id="heroCount">01 / 03</span></div></section>
-<div class="trust"><div><strong>✦ اختيارات منتقاة</strong>تفاصيل تصنع الفرق</div><div><strong>◇ تجربة تسوق سهلة</strong>كل ما تحبه في مكان واحد</div><div><strong>↗ توصيل لكل مصر</strong>طلبك لحد باب البيت</div></div>
+<main><section class="hero"><div class="heroBox"><div class="heroText"><span class="eyebrow">THE NEW SEASON · 2026</span><h1 id="heroTitle">أسلوبك…<br>حكايتك الخاصة.</h1><p id="heroDesc">اكتشف تشكيلة مختارة من الأزياء والجمال والإكسسوارات، صُممت لتضيف لمسة مختلفة لكل يوم.</p><div class="heroActions"><a class="cta" href="#products" id="heroCta">اكتشف المجموعة ←</a><a class="heroSecondary" href="#categories" id="heroExplore">استكشف الأقسام <span aria-hidden="true">↙</span></a></div><div class="heroQuickLinks" aria-label="اختصارات الأقسام"><a href="#products" data-cat="fashion" id="heroFashion">الأزياء</a><a href="#products" data-cat="beauty" id="heroBeauty">الجمال</a><a href="#products" data-cat="accessories" id="heroAccessories">الإكسسوارات</a><a href="#products" data-cat="lifestyle" id="heroLifestyle">أسلوب الحياة</a></div></div><div class="heroPic" id="heroPic" role="img" aria-label="Fashion editorial"></div></div><div class="heroPager" id="heroPager" aria-label="اختيار العرض"><button class="heroDot active" data-slide="0" aria-label="العرض الأول"></button><button class="heroDot" data-slide="1" aria-label="العرض الثاني"></button><button class="heroDot" data-slide="2" aria-label="العرض الثالث"></button><span id="heroCount">01 / 03</span></div></section>
+<div class="trust"><div><strong>✦ اختيارات متنوعة</strong>أقسام تناسب اهتماماتك</div><div><strong>◇ تجربة تسوق سهلة</strong>تصفح واطلب في خطوات بسيطة</div><div><strong>↗ مناطق توصيل متاحة</strong>اعرف التوصيل لعنوانك قبل تأكيد الطلب</div></div>
 <section class="section" id="categories"><div class="head"><div><span class="eyebrowDark">EXPLORE VELNORA</span><h2>تسوّق حسب القسم</h2></div><span class="sub">عالم من الاختيارات في انتظارك</span></div><div class="cats">
 <a class="cat" href="#products" data-cat="fashion"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="أزياء"><span>الأزياء</span></a>
 <a class="cat" href="#products" data-cat="beauty"><img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=700&q=80" alt="جمال"><span>الجمال والعناية</span></a>
@@ -220,15 +230,15 @@ const SUPABASE_URL='https://cnrpialsgpkeowqybmur.supabase.co';
 const SUPABASE_PUBLIC_KEY='sb_publishable__vGDkXenHxwVBGUtCIjyNg_TjLjt-AZ';
 
 const heroSlides=[
- {image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1300&q=85',eyebrow:'THE NEW SEASON · 2026',title:'أسلوبك…<br>حكايتك الخاصة.',desc:'اكتشف تشكيلة مختارة من الأزياء والجمال والإكسسوارات، صُممت لتضيف لمسة مختلفة لكل يوم.',cta:'اكتشف المجموعة ←'},
- {image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1300&q=85',eyebrow:'OWN YOUR MOMENT',title:'اختاري المختلف.<br>كوني أنتِ.',desc:'قطع مميزة وتفاصيل أنيقة تساعدك تعبّري عن ذوقك بطريقتك، في كل مناسبة وكل يوم.',cta:'تسوّقي الأزياء ←'},
- {image:'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1300&q=85',eyebrow:'BEAUTY IN DETAILS',title:'جمالك يبدأ<br>من التفاصيل.',desc:'اكتشفي عالم الجمال والإكسسوارات واختاري اللمسات الصغيرة التي تصنع إطلالتك.',cta:'اكتشفي المزيد ←'}
+ {image:'https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1300&q=85',eyebrow:'THE NEW SEASON · 2026',title:'أسلوبك…<br>حكايتك الخاصة.',desc:'اكتشف تشكيلة مختارة من الأزياء والجمال والإكسسوارات، صُممت لتضيف لمسة مختلفة لكل يوم.',cta:'اكتشف المجموعة ←',enEyebrow:'THE NEW SEASON · 2026',enTitle:'Your style…<br>your own story.',enDesc:'Discover a curated mix of fashion, beauty and accessories to make every day feel special.',enCta:'EXPLORE THE COLLECTION →'},
+ {image:'https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1300&q=85',eyebrow:'OWN YOUR MOMENT',title:'اختاري المختلف.<br>كوني أنتِ.',desc:'قطع مميزة وتفاصيل أنيقة تساعدك تعبّري عن ذوقك بطريقتك، في كل مناسبة وكل يوم.',cta:'تسوّقي الأزياء ←',enEyebrow:'OWN YOUR MOMENT',enTitle:'Choose your own.<br>Be unmistakably you.',enDesc:'Distinctive pieces and thoughtful details for your style, every day and every occasion.',enCta:'SHOP FASHION →'},
+ {image:'https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=1300&q=85',eyebrow:'BEAUTY IN DETAILS',title:'جمالك يبدأ<br>من التفاصيل.',desc:'اكتشفي عالم الجمال والإكسسوارات واختاري اللمسات الصغيرة التي تصنع إطلالتك.',cta:'اكتشفي المزيد ←',enEyebrow:'BEAUTY IN DETAILS',enTitle:'Beauty begins<br>with the details.',enDesc:'Explore beauty and accessories, and find the little touches that complete your look.',enCta:'DISCOVER MORE →'}
 ];
 let heroSlide=0;
 function showHeroSlide(index){
- const hero=$('heroPic');if(!hero)return;heroSlide=(index+heroSlides.length)%heroSlides.length;const s=heroSlides[heroSlide];
+ const hero=$('heroPic');if(!hero)return;heroSlide=(index+heroSlides.length)%heroSlides.length;const s=heroSlides[heroSlide],title=en?s.enTitle:s.title,desc=en?s.enDesc:s.desc,cta=en?s.enCta:s.cta,eyebrow=en?s.enEyebrow:s.eyebrow;
  hero.style.opacity='.25';
- setTimeout(()=>{hero.style.backgroundImage="url('"+s.image+"')";$('heroTitle').innerHTML=s.title;$('heroDesc').textContent=s.desc;$('heroCta').textContent=s.cta;document.querySelector('.heroText .eyebrow').textContent=s.eyebrow;$('heroCount').textContent='0'+(heroSlide+1)+' / 0'+heroSlides.length;document.querySelectorAll('.heroDot').forEach((dot,i)=>dot.classList.toggle('active',i===heroSlide));hero.style.opacity='1'},220);
+ setTimeout(()=>{hero.style.backgroundImage="url('"+s.image+"')";$('heroTitle').innerHTML=title;$('heroDesc').textContent=desc;$('heroCta').textContent=cta;document.querySelector('.heroText .eyebrow').textContent=eyebrow;$('heroCount').textContent='0'+(heroSlide+1)+' / 0'+heroSlides.length;document.querySelectorAll('.heroDot').forEach((dot,i)=>dot.classList.toggle('active',i===heroSlide));hero.style.opacity='1'},220);
 }
 function rotateHero(){showHeroSlide(heroSlide+1)}
 
@@ -340,7 +350,14 @@ function applyHomeLanguage(){
  $('lang').textContent=en?'عربي':'EN';
  $('heroTitle').innerHTML=en?'Your style…<br>Your own story.':'أسلوبك…<br>حكايتك الخاصة.';
  $('heroDesc').textContent=en?'Discover a curated world of fashion, beauty and accessories, made to bring something special to every day.':'اكتشف تشكيلة مختارة من الأزياء والجمال والإكسسوارات، صُممت لتضيف لمسة مختلفة لكل يوم.';
- $('heroCta').textContent=en?'DISCOVER THE COLLECTION →':'اكتشف المجموعة ←';
+ const currentSlide=heroSlides[heroSlide];
+ $('heroTitle').innerHTML=en?currentSlide.enTitle:currentSlide.title;
+ $('heroDesc').textContent=en?currentSlide.enDesc:currentSlide.desc;
+ $('heroCta').textContent=en?currentSlide.enCta:currentSlide.cta;
+ document.querySelector('.heroText .eyebrow').textContent=en?currentSlide.enEyebrow:currentSlide.eyebrow;
+ $('heroExplore').innerHTML=en?'Explore categories <span aria-hidden="true">↙</span>':'استكشف الأقسام <span aria-hidden="true">↙</span>';
+ const quickLabels=en?['Fashion','Beauty','Accessories','Lifestyle']:['الأزياء','الجمال','الإكسسوارات','أسلوب الحياة'];
+ ['heroFashion','heroBeauty','heroAccessories','heroLifestyle'].forEach((id,i)=>$(id).textContent=quickLabels[i]);
  $('search').placeholder=en?'Search products...':'ابحث عن منتج...';
  const nav=en?['Shop','Our Story','Inspiration','Contact','Sell on VELNORA','My Account']:['تسوّق الآن','قصتنا','الإلهام','تواصل معنا','بيع على VELNORA','حسابي'];
  document.querySelectorAll('.headlinks a').forEach((a,i)=>{if(nav[i])a.textContent=nav[i]});
