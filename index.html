@@ -345,7 +345,7 @@ function applyHomeLanguage(){
  const nav=en?['Shop','Our Story','Inspiration','Contact','Sell on VELNORA','My Account']:['تسوّق الآن','قصتنا','الإلهام','تواصل معنا','بيع على VELNORA','حسابي'];
  document.querySelectorAll('.headlinks a').forEach((a,i)=>{if(nav[i])a.textContent=nav[i]});
  const headings=en?['Shop by category','Inspired by your world','Best Sellers','New Arrivals at VELNORA','Picks to complete your style','Find your gift at VELNORA','Our Featured Picks','Recently Viewed','Stay in the picture','Shopping Bag','Compare your picks']:['تسوّق حسب القسم','إلهام من عالمك','الأكثر مبيعًا','وصل حديثًا إلى VELNORA','اختيارات تكمل ذوقك','اختار هديتك من VELNORA','اختياراتنا المميزة','شاهدتها مؤخرًا','خليك دايمًا في الصورة','حقيبة التسوق','قارن اختياراتك'];
- const targets=['#categories .head h2','#stories .storiesHead h2','#bestSellers h2','#newArrivals h2','#stylePicks h2','#giftSection h2','#featured h2','#recentlyViewed h2','#newsletter h2','#cartTitle','#compareModal h2'];
+ const targets=['#categories .head h2','#stories .storiesHead h2','#bestSellers h2','#newArrivals h2','#outfitSuggestions h2','#giftFinder h2','#products .head h2','#recentlyViewed h2','#newsletter h2','#cartTitle','#compareModal h2'];
  targets.forEach((sel,i)=>{const el=document.querySelector(sel);if(el&&headings[i])el.textContent=headings[i]});
  const cats=en?['Fashion','Beauty & Care','Accessories','Lifestyle']:['الأزياء','الجمال والعناية','الإكسسوارات','أسلوب الحياة'];
  document.querySelectorAll('.cat span').forEach((el,i)=>{if(cats[i])el.textContent=cats[i]});
