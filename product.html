@@ -40,7 +40,7 @@ footer{background:var(--ink);color:#c9c2b4;text-align:center;padding:28px;font-s
 const SUPABASE_URL='https://cnrpialsgpkeowqybmur.supabase.co';
 const SUPABASE_PUBLIC_KEY='sb_publishable__vGDkXenHxwVBGUtCIjyNg_TjLjt-AZ';
 const $=id=>document.getElementById(id),fmt=n=>Number(n||0).toLocaleString('ar-EG')+' ج.م';
-function saleInfo(p){const start=p.sale_starts_at?Date.parse(p.sale_starts_at):NaN,end=p.sale_ends_at?Date.parse(p.sale_ends_at):NaN,sale=Number(p.sale_price),base=Number(p.price)||0;return Number.isFinite(sale)&&sale>=0&&sale<base&&Number.isFinite(start)&&Number.isFinite(end)&&Date.now()>=start&&Date.now()<end?sale:null}
+function saleInfo(p){const start=p.sale_starts_at?Date.parse(p.sale_starts_at):NaN,end=p.sale_ends_at?Date.parse(p.sale_ends_at):NaN,sale=Number(p.sale_price),base=Number(p.price)||0;return p.sale_price!==null&&p.sale_price!==undefined&&p.sale_price!==''&&Number.isFinite(sale)&&sale>=0&&sale<base&&Number.isFinite(start)&&Number.isFinite(end)&&Date.now()>=start&&Date.now()<end?sale:null}
 const id=Number(new URLSearchParams(location.search).get('id'));let product=null;
 const headers={'apikey':SUPABASE_PUBLIC_KEY,'Authorization':'Bearer '+SUPABASE_PUBLIC_KEY};
 function categoryName(c){return ({fashion:'الأزياء',beauty:'الجمال والعناية',accessories:'الإكسسوارات',lifestyle:'أسلوب الحياة','أزياء':'الأزياء','جمال':'الجمال والعناية','إكسسوارات':'الإكسسوارات'})[c]||'أسلوب الحياة'}
