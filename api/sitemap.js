@@ -8,15 +8,14 @@ module.exports = async function handler(req, res) {
   try {
     const headers = { apikey: SUPABASE_KEY, Authorization: 'Bearer ' + SUPABASE_KEY };
     const [productsResponse, sellersResponse] = await Promise.all([
-      fetch(SUPABASE_URL + '/rest/v1/products?select=id,created_at&active=eq.true&approval_status=eq.approved&order=created_at.desc&limit=5000', { headers }),
+      fetch(SUPABASE_URL + '/rest/v1/products?select=id,created_at,updated_at&active=eq.true&approval_status=eq.approved&order=created_at.desc&limit=5000', { headers }),
       fetch(SUPABASE_URL + '/rest/v1/sellers?select=id&status=eq.approved&limit=2000', { headers })
     ]);
     if (!productsResponse.ok || !sellersResponse.ok) throw new Error('Unable to read public catalog');
     const [products, sellers] = await Promise.all([productsResponse.json(), sellersResponse.json()]);
     const urls = [
       { loc: SITE + '/', priority: '1.0', changefreq: 'daily' },
-      { loc: SITE + '/seller.html', priority: '0.7', changefreq: 'weekly' },
-      ...products.map(p => ({ loc: SITE + '/product.html?id=' + encodeURIComponent(p.id), priority: '0.8', changefreq: 'daily', lastmod: p.created_at })),
+      ...products.map(p => ({ loc: SITE + '/product.html?id=' + encodeURIComponent(p.id), priority: '0.8', changefreq: 'daily', lastmod: p.updated_at || p.created_at })),
       ...sellers.map(s => ({ loc: SITE + '/store.html?id=' + encodeURIComponent(s.id), priority: '0.6', changefreq: 'weekly' }))
     ];
     const xml = '<?xml version="1.0" encoding="UTF-8"?>' +
