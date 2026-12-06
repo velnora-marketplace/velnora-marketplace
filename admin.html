@@ -115,9 +115,9 @@ function renderOrderSummary(rows){
  const today=new Date(),dayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
  const todayRows=rows.filter(x=>String(x.created_at||'').slice(0,10)===dayKey),activeRows=rows.filter(x=>x.status!=='cancelled'),sum=activeRows.reduce((n,x)=>n+Number(x.total||0),0);
  const cards=[
+  ['new','طلبات جديدة · تحتاج مراجعة',rows.filter(x=>x.status==='new'||x.status==='received').length],
+  ['payment','تحويلات · تحتاج تأكيد الإدارة',rows.filter(x=>x.status==='awaiting_transfer_review'||(x.payment_method==='wallet_transfer'&&x.payment_status==='transfer_reported')).length],
   ['today','طلبات اليوم',todayRows.length],
-  ['new','بانتظار التجهيز',rows.filter(x=>x.status==='new'||x.status==='received').length],
-  ['payment','بانتظار مراجعة الدفع',rows.filter(x=>x.status==='awaiting_transfer_review'||(x.payment_method==='wallet_transfer'&&x.payment_status==='transfer_reported')).length],
   ['processing','قيد التجهيز',rows.filter(x=>x.status==='processing').length],
   ['shipped','تم شحنها',rows.filter(x=>x.status==='shipped').length],
   ['delivered','تم تسليمها',rows.filter(x=>x.status==='delivered').length],
@@ -125,7 +125,7 @@ function renderOrderSummary(rows){
   ['active','قيمة الطلبات غير الملغاة',sum.toLocaleString('ar-EG',{maximumFractionDigits:2})+' ج.م']
  ];
  $('orderSummary').innerHTML=cards.map(c=>'<button type="button" class="summary-card" onclick="filterOrders(\''+c[0]+'\')" aria-pressed="'+(activeOrderFilter===c[0])+'" style="width:100%;text-align:right;font:inherit;cursor:pointer;border:2px solid '+(activeOrderFilter===c[0]?'#b79b62':'#e8dfcc')+';background:'+(activeOrderFilter===c[0]?'#eee6d5':'#f7f3e9')+'"><span>'+esc(c[1])+' · اضغط للعرض</span><strong>'+esc(c[2])+'</strong></button>').join('');
- $('orderSummaryNote').textContent='ملخص أحدث '+rows.length+' طلب محمّل · إجمالي القيمة يستبعد الطلبات الملغاة ولا يمثل صافي الأرباح.';
+ $('orderSummaryNote').textContent='ابدأ بمراجعة الطلبات الجديدة ثم بلاغات التحويل. اضغط على أي بطاقة لعرض الطلبات المطابقة. إجمالي القيمة يستبعد الطلبات الملغاة ولا يمثل صافي الأرباح.';
 }
 function filterOrderMatch(x,key){
  const today=new Date(),dayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
