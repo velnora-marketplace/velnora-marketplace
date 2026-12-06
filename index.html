@@ -61,7 +61,7 @@ let heroSlide=0;
 function showHeroSlide(index){
  const hero=$('heroPic');if(!hero)return;heroSlide=(index+heroSlides.length)%heroSlides.length;const s=heroSlides[heroSlide];
  hero.style.opacity='.25';
- setTimeout(()=>{hero.style.backgroundImage="url('"+s.image+"')";$('heroTitle').innerHTML=s.title;$('heroDesc').textContent=s.desc;$('heroCta').textContent=s.cta;$('hero').querySelector('.eyebrow').textContent=s.eyebrow;$('heroCount').textContent='0'+(heroSlide+1)+' / 0'+heroSlides.length;document.querySelectorAll('.heroDot').forEach((dot,i)=>dot.classList.toggle('active',i===heroSlide));hero.style.opacity='1'},220);
+ setTimeout(()=>{hero.style.backgroundImage="url('"+s.image+"')";$('heroTitle').innerHTML=s.title;$('heroDesc').textContent=s.desc;$('heroCta').textContent=s.cta;document.querySelector('.heroText .eyebrow').textContent=s.eyebrow;$('heroCount').textContent='0'+(heroSlide+1)+' / 0'+heroSlides.length;document.querySelectorAll('.heroDot').forEach((dot,i)=>dot.classList.toggle('active',i===heroSlide));hero.style.opacity='1'},220);
 }
 function rotateHero(){showHeroSlide(heroSlide+1)}
 
