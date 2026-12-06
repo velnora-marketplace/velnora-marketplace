@@ -25,12 +25,12 @@ async function loadManagedSellers(){
  const labels={pending:'قيد المراجعة',approved:'معتمد',rejected:'مرفوض',suspended:'موقوف مؤقتًا'};
  $('managedSellers').innerHTML=rows.length?rows.map(x=>{
   const action=x.status==='approved'
-   ?'<button class="btn no" onclick="setSellerStatus(\\''+esc(x.id)+'\\',\\'suspended\\')">إيقاف المتجر</button>'
+   ?'<button class="btn no" onclick="setSellerStatus(&quot;'+esc(x.id)+'&quot;,&quot;suspended&quot;)">إيقاف المتجر</button>'
    :x.status==='suspended'
-    ?'<button class="btn yes" onclick="setSellerStatus(\\''+esc(x.id)+'\\',\\'approved\\')">إعادة التفعيل</button>'
+    ?'<button class="btn yes" onclick="setSellerStatus(&quot;'+esc(x.id)+'&quot;,&quot;approved&quot;)">إعادة التفعيل</button>'
     :x.status==='pending'
-     ?'<button class="btn yes" onclick="setSellerStatus(\\''+esc(x.id)+'\\',\\'approved\\')">اعتماد</button>'
-     :'<button class="btn yes" onclick="setSellerStatus(\\''+esc(x.id)+'\\',\\'approved\\')">إعادة الاعتماد</button>';
+     ?'<button class="btn yes" onclick="setSellerStatus(&quot;'+esc(x.id)+'&quot;,&quot;approved&quot;)">اعتماد</button>'
+     :'<button class="btn yes" onclick="setSellerStatus(&quot;'+esc(x.id)+'&quot;,&quot;approved&quot;)">إعادة الاعتماد</button>';
   return '<div class="item"><div><strong>'+esc(x.store_name)+'</strong><small>'+esc(x.governorate||'')+' · '+(labels[x.status]||esc(x.status))+'</small></div><div>'+action+'</div></div>';
  }).join(''):'لا توجد متاجر مسجلة حتى الآن.';
 }
