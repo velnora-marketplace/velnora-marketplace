@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#191916"><title>متجر البائع | VELNORA</title>
+<style>
+:root{--ink:#191916;--gold:#c6a66b;--paper:#fffefa;--bg:#f3f0e9;--line:#e8e2d7;--muted:#77756f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Tahoma,sans-serif}a{color:inherit;text-decoration:none}
+.top{height:72px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 6%}.brand{font:700 30px Georgia;letter-spacing:4px}.brand b{color:var(--gold)}.top a:last-child{font-size:12px;color:#8d6c38}
+.wrap{max-width:1240px;margin:auto;padding:28px 20px 70px}.hero{background:var(--ink);color:white;padding:48px clamp(22px,6vw,70px);min-height:220px;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold)}h1{font:normal clamp(34px,5vw,54px) Georgia;margin:15px 0}.desc{color:#d0cbc0;line-height:1.9;font-size:13px;max-width:650px}.meta{font-size:11px;color:#d8c9a8;margin-top:12px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:32px 0 18px}.bar input,.bar select{background:white;border:1px solid var(--line);padding:12px 14px;font:inherit;font-size:12px;min-width:190px}.count{font-size:12px;color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.card{background:var(--paper);border:1px solid var(--line);overflow:hidden}.card img{width:100%;height:260px;object-fit:cover;background:#e9e5dd;display:block}.info{padding:15px}.category{font-size:10px;color:#987844}.info h2{font-size:14px;font-weight:500;margin:8px 0}.price{font-size:14px;font-weight:bold;color:#8d6c38}.stock{font-size:11px;color:var(--muted);margin-top:8px}.link{display:block;text-align:center;border:1px solid #c5b58f;padding:11px;margin-top:13px;font-size:11px}.empty,.error{background:white;padding:35px;text-align:center;color:var(--muted);line-height:1.9}.footer{text-align:center;background:var(--ink);color:#aaa;padding:25px;font-size:11px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.card img{height:220px}}
+@media(max-width:620px){.top{height:64px}.brand{font-size:25px}.wrap{padding:14px 12px 45px}.hero{min-height:190px;padding:30px 22px}.grid{grid-template-columns:repeat(2,1fr);gap:9px}.card img{height:185px}.info{padding:10px}.bar{align-items:stretch}.bar input,.bar select{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html">VELNORA<b>.</b></a><a href="index.html">العودة للتسوق ←</a></header>
+<main class="wrap">
+<section class="hero"><span class="eyebrow">VELNORA BOUTIQUE</span><h1 id="storeName">جارٍ تحميل المتجر...</h1><p class="desc" id="storeDescription">اكتشف المنتجات المعروضة من هذا البائع.</p><div class="meta" id="storeMeta"></div></section>
+<div class="bar"><input id="search" type="search" placeholder="ابحث داخل المتجر..." aria-label="ابحث داخل المتجر"><select id="sort"><option value="newest">الأحدث</option><option value="low">السعر: الأقل أولًا</option><option value="high">السعر: الأعلى أولًا</option></select><span class="count" id="count"></span></div>
+<section class="grid" id="products"><div class="empty">جارٍ تحميل المنتجات...</div></section>
+</main><footer class="footer">© 2026 VELNORA · جميع الحقوق محفوظة</footer>
+<script>
+const SB='https://cnrpialsgpkeowqybmur.supabase.co';
+const KEY='sb_publishable__vGDkXenHxwVBGUtCIjyNg_TjLjt-AZ';
+const headers={'apikey':KEY,'Authorization':'Bearer '+KEY};
+const $=id=>document.getElementById(id),sellerId=new URLSearchParams(location.search).get('id');
+let products=[];
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function money(v){return Number(v||0).toLocaleString('ar-EG')+' ج.م'}
+function category(v){return ({fashion:'الأزياء',beauty:'الجمال والعناية',accessories:'الإكسسوارات',lifestyle:'أسلوب الحياة','أزياء':'الأزياء','جمال':'الجمال والعناية','إكسسوارات':'الإكسسوارات'})[v]||'منتجات متنوعة'}
+function render(){let q=$('search').value.trim().toLowerCase(),list=products.filter(p=>(p.name+' '+(p.description||'')+' '+(p.category||'')).toLowerCase().includes(q));if($('sort').value==='low')list.sort((a,b)=>a.price-b.price);if($('sort').value==='high')list.sort((a,b)=>b.price-a.price);$('count').textContent=list.length+' منتج';$('products').innerHTML=list.length?list.map(p=>'<article class="card"><a href="product.html?id='+encodeURIComponent(p.id)+'"><img loading="lazy" src="'+esc(p.image_url||'')+'" alt="'+esc(p.name)+'"></a><div class="info"><span class="category">'+category(p.category)+'</span><h2><a href="product.html?id='+encodeURIComponent(p.id)+'">'+esc(p.name)+'</a></h2><div class="price">'+money(p.price)+'</div><div class="stock">'+(Number(p.stock)>0?'متاح · '+Number(p.stock)+' قطعة':'نفد من المخزون')+'</div><a class="link" href="product.html?id='+encodeURIComponent(p.id)+'">عرض تفاصيل المنتج ←</a></div></article>').join(''):'<div class="empty" style="grid-column:1/-1">لا توجد منتجات مطابقة حاليًا.</div>'}
+async function load(){if(!sellerId){$('storeName').textContent='المتجر غير محدد';$('products').innerHTML='<div class="error" style="grid-column:1/-1">الرابط غير مكتمل. ارجع إلى المتجر الرئيسي واختر متجر البائع.</div>';return}try{const sr=await fetch(SB+'/rest/v1/sellers?select=id,store_name,description,governorate,status&id=eq.'+encodeURIComponent(sellerId)+'&status=eq.approved',{headers});if(!sr.ok)throw Error('تعذر تحميل بيانات المتجر');const sellers=await sr.json();if(!sellers.length)throw Error('هذا المتجر غير متاح أو لم تتم الموافقة عليه بعد.');const seller=sellers[0];$('storeName').textContent=seller.store_name;$('storeDescription').textContent=seller.description||'تسوّق المنتجات المختارة من هذا المتجر على VELNORA.';$('storeMeta').textContent=(seller.governorate||'مصر')+' · متجر معتمد على VELNORA';document.title=seller.store_name+' | VELNORA';const pr=await fetch(SB+'/rest/v1/products?select=id,name,description,category,price,image_url,stock,active,seller_id&seller_id=eq.'+encodeURIComponent(seller.id)+'&active=eq.true&approval_status=eq.approved&order=created_at.desc',{headers});if(!pr.ok)throw Error('تعذر تحميل منتجات المتجر');products=await pr.json();render()}catch(e){$('storeName').textContent='تعذر عرض المتجر';$('storeDescription').textContent=e.message;$('products').innerHTML='<div class="error" style="grid-column:1/-1">'+esc(e.message)+'</div>'}}
+$('search').oninput=render;$('sort').onchange=render;load();
+</script></body></html>
