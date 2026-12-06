@@ -31,6 +31,99 @@
 
 @media(max-width:850px){.navlinks{display:none}.heroBox{grid-template-columns:1fr}.heroPic{min-height:300px;grid-row:1}.heroText{padding:45px 8%}.cats{grid-template-columns:repeat(2,1fr)}.cat{height:220px}.products{grid-template-columns:repeat(2,1fr)}.bannerIn{grid-template-columns:1fr}.bannerPic{min-height:260px}}
 @media(max-width:480px){.nav{height:65px}.logo{font-size:26px}.hero{padding:0 12px;margin-top:12px}.heroPic{min-height:235px}.heroText{padding:35px 23px}.hero h1{font-size:44px}.section{padding:0 13px;margin:38px auto}.head{align-items:flex-start;flex-direction:column}.head h2{font-size:30px}.cats{gap:9px}.cat{height:180px}.cat span{font-size:20px;right:13px;bottom:13px}.products{gap:9px}.photo{height:185px}.info{padding:10px}.info h3{font-size:12px}.controls input{width:100%}.filter{flex:1}.trust{padding:15px 7px 28px;font-size:10px}.trust strong{font-size:11px}.banner{padding:0 12px}.bannerText{padding:30px}.bannerText h2{font-size:33px}}
+
+/* VELNORA storefront refresh: make the whole homepage feel intentional */
+body{background:#f3f0e9}
+.announce{background:#151512;color:#e8d8b7;padding:11px 14px;letter-spacing:.35px}
+.nav{background:rgba(255,254,250,.97);box-shadow:0 5px 24px #201b1010;padding-left:max(6vw,20px);padding-right:max(6vw,20px)}
+.logo{letter-spacing:5px;font-size:34px}
+.navlinks{gap:clamp(12px,2vw,27px);font-weight:600}
+.navtools button{transition:.2s;border-radius:4px}
+.navtools button:hover{background:#1b1a16;color:#fff}
+.hero{max-width:1400px;margin:30px auto 12px}
+.heroBox{min-height:590px;grid-template-columns:.88fr 1.12fr;background:#191916;box-shadow:0 24px 60px #28201420}
+.heroText{padding:clamp(36px,6vw,88px);position:relative;z-index:1}
+.heroText .eyebrow{letter-spacing:4px;font-size:10px}
+.hero h1{font-size:clamp(46px,6vw,82px);letter-spacing:-1.5px;line-height:1.18}
+.hero p{font-size:15px;max-width:390px}
+.cta{padding:16px 28px;letter-spacing:.4px;transition:background .2s,transform .2s}
+.cta:hover{background:#e2c995;transform:translateY(-2px)}
+.heroPic{min-height:590px;background-position:center 35%;transition:opacity .45s ease,background-image .6s ease}
+.heroPager{max-width:100%;padding:17px 4px 6px}
+.trust{max-width:1320px;margin:10px auto 38px;background:#fffefa;border:1px solid #e8e0d2;padding:24px 18px}
+.trust>div{padding:5px 12px;border-left:1px solid #e9e2d7}
+.trust>div:last-child{border-left:0}
+.trust strong{font-size:13px;letter-spacing:.2px}
+.section{max-width:1320px;margin:68px auto}
+.head{margin-bottom:28px}
+.head h2{font-size:clamp(30px,3.3vw,42px);letter-spacing:-.6px}
+.eyebrowDark{letter-spacing:3px;font-weight:bold}
+.cats{gap:18px}
+.cat{height:310px;background:#e5dfd3;box-shadow:0 8px 22px #201b1010}
+.cat img{filter:saturate(.88);transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
+.cat:hover img{transform:scale(1.075);filter:saturate(1.08)}
+.cat:after{inset:25% 0 0;background:linear-gradient(transparent,#090907b8)}
+.cat span{font-size:28px;right:22px;bottom:22px;text-shadow:0 2px 12px #0005}
+.controls{gap:8px}
+.controls input{border-radius:0;background:#fffefa}
+.filter{transition:.2s;border-color:#d9d0c1}
+.filter:hover{border-color:#9b7b48}
+.products{gap:20px}
+.card{overflow:hidden;transition:transform .25s,box-shadow .25s;border-color:#e6dfd3}
+.card:hover{transform:translateY(-5px);box-shadow:0 15px 32px #211b1118}
+.photo{height:300px}
+.photo img{transition:transform .5s}
+.card:hover .photo img{transform:scale(1.04)}
+.info{padding:17px}
+.info h3{font-size:15px;line-height:1.6}
+.price{color:#8d6c38}
+.add{border-color:#c5b58f;transition:.2s}
+.add:hover{background:#191916;color:#fff;border-color:#191916}
+.banner{max-width:1280px;margin:82px auto}
+.bannerIn{background:#e6dfd2;grid-template-columns:1.05fr .95fr;overflow:hidden}
+.bannerPic{min-height:390px}
+.bannerText{padding:clamp(30px,5vw,70px)}
+.bannerText h2{font-size:clamp(34px,4vw,48px);line-height:1.25}
+.newsletter{background:#191916;padding:70px 20px;margin-top:85px}
+.newsletter h2{font-size:42px}
+.newsletter form{border-bottom:1px solid #8d7956;padding-bottom:7px}
+.newsletter input{border:0;border-bottom:1px solid #777}
+.newsletter button{padding:13px 22px}
+.footer{padding:48px 6%}
+.footer .logo{font-size:30px}
+.copy{padding-top:20px}
+@media(max-width:850px){
+ .hero{margin:15px auto 8px}
+ .heroBox{min-height:0;grid-template-columns:1fr}
+ .heroPic{min-height:360px;grid-row:1}
+ .heroText{padding:42px 7%}
+ .hero h1{font-size:clamp(42px,8vw,64px)}
+ .trust{margin:8px 12px 30px;padding:16px 5px}
+ .trust>div{padding:5px}
+ .cats{gap:12px}
+ .cat{height:235px}
+ .photo{height:230px}
+ .banner{margin:55px auto}
+ .bannerPic{min-height:300px}
+}
+@media(max-width:480px){
+ .heroPic{min-height:260px}
+ .heroText{padding:32px 22px 38px}
+ .hero h1{font-size:43px}
+ .hero p{font-size:13px}
+ .trust{font-size:10px}
+ .trust strong{font-size:10px}
+ .cat{height:190px}
+ .cat span{font-size:21px}
+ .section{margin:48px auto}
+ .photo{height:190px}
+ .info{padding:11px}
+ .bannerPic{min-height:230px}
+ .bannerText{padding:28px 23px}
+ .newsletter{padding:48px 18px}
+ .newsletter h2{font-size:31px}
+}
+
 </style></head>
 <body>
 <div class="announce">توصيل لجميع أنحاء مصر · اكتشف مجموعتنا الجديدة</div>
