@@ -61,6 +61,7 @@ async function loadReviews(){
   const r=await fetch(SUPABASE_URL+'/rest/v1/product_reviews?select=id,rating,title,body,created_at&product_id=eq.'+product.id+'&status=eq.approved&order=created_at.desc&limit=50',{headers});
   if(!r.ok)throw Error('reviews');
   const rows=await r.json(),avg=rows.length?rows.reduce((s,x)=>s+Number(x.rating),0)/rows.length:0;
+  const ld=$('productJsonLd');if(ld){try{const data=JSON.parse(ld.textContent);if(rows.length)data.aggregateRating={'@type':'AggregateRating',ratingValue:avg.toFixed(1),reviewCount:rows.length};else delete data.aggregateRating;ld.textContent=JSON.stringify(data)}catch(e){}}
   summary.innerHTML=rows.length?'<span class="reviewScore">'+avg.toFixed(1)+'</span><div><div class="stars">'+('★'.repeat(Math.round(avg))+'☆'.repeat(5-Math.round(avg)))+'</div><small class="reviewHint">'+rows.length+' تقييم معتمد</small></div>':'<span class="reviewHint">لا توجد تقييمات منشورة بعد. كن أول من يشارك تجربته بعد استلام المنتج.</span>';
   list.innerHTML=rows.map(x=>'<article class="reviewCard"><div class="stars">'+('★'.repeat(Number(x.rating))+'☆'.repeat(5-Number(x.rating)))+'</div><strong>'+safeText(x.title||'تجربة عميل')+'</strong><small class="reviewHint"> · '+new Date(x.created_at).toLocaleDateString('ar-EG')+'</small><p>'+safeText(x.body)+'</p></article>').join('');
  }catch(e){summary.textContent='تعذر تحميل التقييمات حاليًا.';list.innerHTML=''}
