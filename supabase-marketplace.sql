@@ -34,17 +34,19 @@ create policy "profile own read" on public.profiles for select to authenticated
 using (id=auth.uid() or public.current_user_role()='admin');
 create policy "profile self create" on public.profiles for insert to authenticated
 with check (id=auth.uid() and role in ('customer','seller'));
-create or replace function public.protect_profile_role()
-returns trigger language plpgsql security definer set search_path=public
-as $$ begin
- if old.role is distinct from new.role and auth.uid() is not null and public.current_user_role() <> 'admin' then
-  raise exception 'Only an administrator can change account roles';
+create or replace function public.prevent_profile_role_escalation()
+returns trigger language plpgsql set search_path=public, pg_temp
+as $ begin
+ if new.role is distinct from old.role
+    and (auth.uid() is null or public.current_user_role() is distinct from 'admin') then
+  raise exception 'لا يمكن تغيير صلاحية الحساب من خلال الملف الشخصي';
  end if;
  return new;
-end $$;
+end $;
 drop trigger if exists protect_profile_role_trigger on public.profiles;
-create trigger protect_profile_role_trigger before update on public.profiles
-for each row execute function public.protect_profile_role();
+drop trigger if exists protect_profile_role on public.profiles;
+create trigger protect_profile_role before update of role on public.profiles
+for each row execute function public.prevent_profile_role_escalation();
 create policy "profile self update" on public.profiles for update to authenticated
 using (id=auth.uid() or public.current_user_role()='admin')
 with check (id=auth.uid() or public.current_user_role()='admin');
