@@ -103,4 +103,14 @@ $('reviewForm').onsubmit=async e=>{
 async function loadSeller(sellerId){if(!sellerId)return;try{const r=await fetch(SUPABASE_URL+'/rest/v1/sellers?select=id,store_name,description,governorate,status&id=eq.'+encodeURIComponent(sellerId)+'&status=eq.approved',{headers});if(!r.ok)return;const rows=await r.json();if(!rows.length)return;const s=rows[0];$('sellerName').textContent=s.store_name||'متجر على VELNORA';$('sellerDetails').textContent='بائع معتمد · '+(s.governorate||'مصر')+(s.description?' · '+s.description.slice(0,75):'');$('sellerLink').href='store.html?id='+encodeURIComponent(s.id);$('sellerPanel').hidden=false}catch(e){}}
 async function loadRelated(p){try{const res=await fetch(SUPABASE_URL+'/rest/v1/products?select=id,name,category,price,sale_price,sale_starts_at,sale_ends_at,image_url,stock&active=eq.true&approval_status=eq.approved&category=eq.'+encodeURIComponent(p.category)+'&id=neq.'+p.id+'&limit=4',{headers});if(!res.ok)return;const rows=await res.json();$('related').innerHTML=rows.map(x=>'<a class="tile" href="product.html?id='+x.id+'"><img loading="lazy" src="'+safeText(safeImageUrl(x.image_url))+'" alt="'+safeText(x.name)+'"><strong>'+safeText(x.name)+'</strong><small>'+(saleInfo(x)!==null?'<span style="color:#a33">'+fmt(saleInfo(x))+'</span> <s style="color:#888">'+fmt(x.price)+'</s>':fmt(x.price))+'</small></a>').join('')||'<p>سنضيف المزيد من الاختيارات قريبًا.</p>'}catch(e){}}
 load();
+</script><script>
+(()=>{try{
+ const key='vn_visitor_id_v1';
+ let id=localStorage.getItem(key);
+ if(!id){id=crypto.randomUUID?crypto.randomUUID():(Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2));localStorage.setItem(key,id)}
+ const endpoint='https://cnrpialsgpkeowqybmur.supabase.co/rest/v1/rpc/track_site_visitor';
+ const publicKey='sb_publishable__vGDkXenHxwVBGUtCIjyNg_TjLjt-AZ';
+ const ping=()=>fetch(endpoint,{method:'POST',headers:{apikey:publicKey,Authorization:'Bearer '+publicKey,'Content-Type':'application/json'},body:JSON.stringify({p_visitor_id:id}),keepalive:true}).catch(()=>{});
+ ping();setInterval(ping,60000);
+}catch(e){} })();
 </script></body></html>
