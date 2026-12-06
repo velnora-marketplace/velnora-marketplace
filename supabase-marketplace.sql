@@ -43,7 +43,8 @@ begin
    if current_user not in ('postgres','service_role') then
     raise exception 'لا يمكن تغيير صلاحية الحساب من خلال الملف الشخصي';
    end if;
-  elsif public.current_user_role() is distinct from 'admin' then
+  elsif public.current_user_role() is distinct from 'admin'
+    and not (old.role='customer' and new.role='seller') then
    raise exception 'لا يمكن تغيير صلاحية الحساب من خلال الملف الشخصي';
   end if;
  end if;
