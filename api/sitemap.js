@@ -26,7 +26,7 @@ function validLastmod(value) {
 
 module.exports = async function handler(req, res) {
   res.setHeader('Content-Type', 'application/xml; charset=utf-8');
-  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400');
+  res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
 
   const [products, sellers] = await Promise.all([
     readPublicRows('/rest/v1/products?select=id,created_at,updated_at&active=eq.true&approval_status=eq.approved&order=created_at.desc&limit=5000'),
