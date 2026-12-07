@@ -21,12 +21,15 @@ function safeImage(value) {
 }
 
 function updateTag(html, id, attribute, value) {
-  const tagPattern = new RegExp('<(?:meta|link)\\\\b(?=[^>]*\\\\bid="' + id + '")[^>]*>', 'i');
-  return html.replace(tagPattern, tag => {
-    const attrPattern = new RegExp(attribute + '="[^"]*"', 'i');
-    const replacement = attribute + '="' + escapeHtml(value) + '"';
-    return attrPattern.test(tag) ? tag.replace(attrPattern, replacement) : tag.replace(/>$/, ' ' + replacement + '>');
-  });
+  const tags = html.match(/<(?:meta|link)[^>]*>/gi) || [];
+  const tag = tags.find(item => item.includes('id="' + id + '"'));
+  if (!tag) return html;
+  const attrPattern = new RegExp(attribute + '="[^"]*"', 'i');
+  const replacement = attribute + '="' + escapeHtml(value) + '"';
+  const updated = attrPattern.test(tag)
+    ? tag.replace(attrPattern, replacement)
+    : tag.replace(/>$/, ' ' + replacement + '>');
+  return html.replace(tag, updated);
 }
 
 function salePrice(product) {
@@ -74,7 +77,7 @@ module.exports = async function handler(req, res) {
     const name = String(product.name || 'منتج VELNORA').trim();
     const title = name + ' | VELNORA Egypt Marketplace';
     const description = String(product.description || ('تسوق ' + name + ' من VELNORA في مصر.'))
-      .replace(/\\s+/g, ' ').slice(0, 155);
+      .replace(/\s+/g, ' ').slice(0, 155);
     const url = SITE + '/product.html?id=' + encodeURIComponent(product.id);
     const image = safeImage(product.image_url) || (SITE + '/');
     const price = salePrice(product);
@@ -98,7 +101,11 @@ module.exports = async function handler(req, res) {
 
     const templatePath = path.join(process.cwd(), 'product-template.html');
     let html = fs.readFileSync(templatePath, 'utf8');
-    html = html.replace(/<title>[^<]*<\\/title>/i, '<title>' + escapeHtml(title) + '</title>');
+    const titleStart = html.indexOf('<title>');
+    const titleEnd = html.indexOf('</title>', titleStart);
+    if (titleStart !== -1 && titleEnd !== -1) {
+      html = html.slice(0, titleStart) + '<title>' + escapeHtml(title) + '</title>' + html.slice(titleEnd + 8);
+    }
     html = updateTag(html, 'seoDescription', 'content', description);
     html = updateTag(html, 'ogTitle', 'content', title);
     html = updateTag(html, 'ogDescription', 'content', description);
