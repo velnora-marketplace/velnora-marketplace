@@ -35,7 +35,8 @@ module.exports = async function handler(req, res) {
 
   const urls = [
     { loc: SITE + '/', priority: '1.0', changefreq: 'daily' },
-    { loc: SITE + '/about.html', priority: '0.5', changefreq: 'monthly' },
+    { loc: SITE + '/about.html', priority: '0.6', changefreq: 'monthly' },
+    { loc: SITE + '/brand-profile.html', priority: '0.8', changefreq: 'monthly' },
     ...products
       .filter(product => product && product.id !== undefined && product.id !== null)
       .map(product => ({
