@@ -482,7 +482,7 @@ function applyHomeLanguage(){
  targets.forEach((sel,i)=>{const el=document.querySelector(sel);if(el&&headings[i])el.textContent=headings[i]});
  const cats=en?['Fashion','Beauty & Care','Accessories','Lifestyle']:['الأزياء','الجمال والعناية','الإكسسوارات','أسلوب الحياة'];
  document.querySelectorAll('.cat span').forEach((el,i)=>{if(cats[i])el.textContent=cats[i]});
- $('.announceText') && ($('.announceText').textContent=en?'Explore VELNORA · Check delivery options for your address before checkout':'اكتشف منتجات VELNORA · راجع خيارات التوصيل المتاحة لعنوانك قبل تأكيد الطلب');
+ const announcement=document.querySelector('.announceText');if(announcement)announcement.textContent=en?'Explore VELNORA · Check delivery options for your address before checkout':'اكتشف منتجات VELNORA · راجع خيارات التوصيل المتاحة لعنوانك قبل تأكيد الطلب';
  const trustItems=document.querySelectorAll('.trust>div');if(trustItems[2])trustItems[2].innerHTML=en?'<strong>Clarity before checkout</strong>Review confirmed delivery details before placing an order':'<strong>وضوح قبل الطلب</strong>راجع تفاصيل التوصيل المعتمدة قبل تأكيد الطلب';
  $('bag').setAttribute('aria-label',en?'Shopping bag':'حقيبة التسوق');
  $('favNav').setAttribute('aria-label',en?'Wishlist':'المفضلة');
