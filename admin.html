@@ -206,6 +206,7 @@ $('szReset').onclick=()=>{$('shippingZoneForm').reset();$('szId').value='';$('sz
 let activeOrderFilter='all';
 let orderSearchTerm='';
 window.searchOrders=function(value){orderSearchTerm=String(value||'').trim().toLocaleLowerCase();renderOrderList(lastOrders)};
+$('orderSearch').addEventListener('input',e=>window.searchOrders(e.target.value));
 function renderOrderSummary(rows){
  const today=new Date(),dayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,'0'),String(today.getDate()).padStart(2,'0')].join('-');
  const todayRows=rows.filter(x=>String(x.created_at||'').slice(0,10)===dayKey),activeRows=rows.filter(x=>x.status!=='cancelled'),sum=activeRows.reduce((n,x)=>n+Number(x.total||0),0);
