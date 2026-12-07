@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/product.html",
+      "destination": "/api/product"
+    }
+  ],
+  "functions": {
+    "api/product.js": {
+      "includeFiles": "product-template.html"
+    }
+  }
+}
