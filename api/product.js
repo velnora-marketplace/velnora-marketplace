@@ -20,16 +20,13 @@ function safeImage(value) {
   }
 }
 
-function setAttribute(tag, name, value) {
-  const escaped = escapeHtml(value);
-  const pattern = new RegExp('(' + name + '=["\\\\\\\'])[^"\\\\\\\']*(["\\\\\\\'])', 'i');
-  if (pattern.test(tag)) return tag.replace(pattern, '$1' + escaped + '$2');
-  return tag.replace(/\\s*\\/?>(?=$)/, ' ' + name + '="' + escaped + '">');
-}
-
 function updateTag(html, id, attribute, value) {
-  const pattern = new RegExp('<(meta|link)\\\\b(?=[^>]*\\\\bid=["\\\\\\\']' + id + '["\\\\\\\'])[^>]*>', 'i');
-  return html.replace(pattern, tag => setAttribute(tag, attribute, value));
+  const tagPattern = new RegExp('<(?:meta|link)\\\\b(?=[^>]*\\\\bid="' + id + '")[^>]*>', 'i');
+  return html.replace(tagPattern, tag => {
+    const attrPattern = new RegExp(attribute + '="[^"]*"', 'i');
+    const replacement = attribute + '="' + escapeHtml(value) + '"';
+    return attrPattern.test(tag) ? tag.replace(attrPattern, replacement) : tag.replace(/>$/, ' ' + replacement + '>');
+  });
 }
 
 function salePrice(product) {
@@ -56,7 +53,7 @@ module.exports = async function handler(req, res) {
 
   const rawId = Array.isArray(req.query.id) ? req.query.id[0] : req.query.id;
   const id = String(rawId || '');
-  if (!/^\\d{1,18}$/.test(id)) {
+  if (!/^[0-9]{1,18}$/.test(id)) {
     res.statusCode = 404;
     return res.end('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>المنتج غير متاح | VELNORA</title><h1>المنتج غير متاح</h1><a href="/">العودة إلى المتجر</a></html>');
   }
@@ -109,9 +106,9 @@ module.exports = async function handler(req, res) {
     html = updateTag(html, 'ogUrl', 'content', url);
     html = updateTag(html, 'canonicalUrl', 'href', url);
     html = updateTag(html, 'productRobots', 'content', 'index,follow');
+    const safeSchema = JSON.stringify(schema).split('<').join(String.fromCharCode(92) + 'u003c');
     html = html.replace('</head>', '<script type="application/ld+json" id="productJsonLd">' +
-      JSON.stringify(schema).replace(/</g, '\\\\u003c') +
-      '</script></head>');
+      safeSchema + '</script></head>');
 
     res.statusCode = 200;
     if (req.method === 'HEAD') return res.end();
