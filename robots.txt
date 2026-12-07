@@ -1,3 +1,8 @@
 User-agent: *
 Allow: /
+
+# Allow OpenAI Search crawler so VELNORA can be discovered in ChatGPT Search
+User-agent: OAI-SearchBot
+Allow: /
+
 Sitemap: https://velnora-marketplace.vercel.app/api/sitemap
