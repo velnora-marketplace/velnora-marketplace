@@ -34,15 +34,24 @@ module.exports = async function handler(req, res) {
 
   try {
     const [products, sellers] = await Promise.all([
-      readPublicRows('/rest/v1/products?select=id,created_at,updated_at&active=eq.true&approval_status=eq.approved&order=created_at.desc&limit=5000'),
+      readPublicRows('/rest/v1/products?select=id,category,created_at,updated_at&active=eq.true&approval_status=eq.approved&order=created_at.desc&limit=5000'),
       readPublicRows('/rest/v1/sellers?select=id,created_at&status=eq.approved&limit=2000')
     ]);
 
+    const categoryPages = [
+      { key: 'fashion', path: '/category-fashion.html' },
+      { key: 'beauty', path: '/category-beauty.html' },
+      { key: 'accessories', path: '/category-accessories.html' },
+      { key: 'lifestyle', path: '/category-lifestyle.html' }
+    ];
+    const liveCategories = new Set(products.map(product => String(product.category || '').toLowerCase()));
     const urls = [
       { loc: SITE + '/', priority: '1.0', changefreq: 'daily' },
       { loc: SITE + '/about.html', priority: '0.6', changefreq: 'monthly' },
       { loc: SITE + '/brand-profile.html', priority: '0.8', changefreq: 'monthly' },
-      { loc: SITE + '/category-beauty.html', priority: '0.7', changefreq: 'weekly' },
+      ...categoryPages
+        .filter(category => liveCategories.has(category.key))
+        .map(category => ({ loc: SITE + category.path, priority: '0.7', changefreq: 'weekly' })),
       ...products
         .filter(product => product && product.id !== undefined && product.id !== null)
         .map(product => ({
