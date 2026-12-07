@@ -49,6 +49,7 @@ module.exports = async function handler(req, res) {
       { loc: SITE + '/', priority: '1.0', changefreq: 'daily' },
       { loc: SITE + '/about.html', priority: '0.6', changefreq: 'monthly' },
       { loc: SITE + '/brand-profile.html', priority: '0.8', changefreq: 'monthly' },
+      { loc: SITE + '/why-velnora.html', priority: '0.8', changefreq: 'monthly' },
       ...categoryPages
         .filter(category => liveCategories.has(category.key))
         .map(category => ({ loc: SITE + category.path, priority: '0.7', changefreq: 'weekly' })),
