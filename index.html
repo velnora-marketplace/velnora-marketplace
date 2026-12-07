@@ -291,9 +291,9 @@ async function loadStoreProducts(){
   console.error('VELNORA products loading failed:',error);
  }
 }
-loadStoreProducts();
 function escHTML(v){const m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};return String(v??'').replace(/[&<>"']/g,ch=>m[ch])}
 const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString(en?'en-US':'ar-EG')+(en?' EGP':' ج.م');
+loadStoreProducts();
 $('customerPayment').onchange=()=>{$('transferInfo').style.display=$('customerPayment').value==='wallet_transfer'?'block':'none'};
 function toggleCompare(id){id=Number(id);if(compareIds.includes(id)){compareIds=compareIds.filter(x=>x!==id)}else{if(compareIds.length>=3){toast('يمكنك مقارنة 3 منتجات كحد أقصى');return}compareIds.push(id)}renderCompareTray();render();if(compareIds.length===0)closeCompare()}
 function clearCompare(){compareIds=[];renderCompareTray();render();closeCompare()}
