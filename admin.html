@@ -1,5 +1,75 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة VELNORA</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f7f5ef;color:#191916;font-family:Arial,Tahoma,sans-serif}.top{background:#191916;color:white;padding:18px 5%;display:flex;justify-content:space-between}.top a{color:#d9c08f;text-decoration:none}.wrap{max-width:1050px;margin:35px auto;padding:0 18px}.panel{background:#fffefa;border:1px solid #e8e2d7;padding:22px;margin:16px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:7px}.field input{padding:12px;border:1px solid #ddd}.btn{padding:10px 15px;border:0;background:#191916;color:white;cursor:pointer;margin:4px}.yes{background:#356b45}.no{background:#8b3535}.item{padding:15px 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;gap:15px;align-items:center}.item small{display:block;color:#777;margin-top:6px}.status{padding:12px;background:#eee8dc;margin:12px 0;font-size:13px}.hidden{display:none!important}.visitors-fullscreen{position:fixed;inset:0;z-index:9999;background:#f7f5ef;overflow:auto;padding:22px clamp(14px,4vw,48px)}.visitors-fullscreen-head{position:sticky;top:-22px;background:#191916;color:#fff;padding:16px clamp(14px,4vw,48px);margin:-22px calc(clamp(14px,4vw,48px)*-1) 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.visitors-fullscreen .panel{max-width:1100px;margin:0 auto;border-radius:12px}.visitors-fullscreen .item{padding:18px 8px}.visitors-fullscreen .btn{border-radius:6px}.visitors-fullscreen:focus{outline:none}.chat-preview{color:#777;font-size:12px;display:block;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.chat-new{display:inline-block;background:#a33;color:#fff;border-radius:12px;padding:2px 7px;font-size:11px;margin-inline-start:6px}.summary-card{background:#f7f3e9;border:1px solid #e8dfcc;padding:15px;border-radius:8px}.summary-card strong{display:block;font-size:23px;margin-top:8px;color:#191916}.summary-card span{font-size:12px;color:#6d675d}@media(max-width:600px){.grid{grid-template-columns:1fr}.item{align-items:flex-start;flex-direction:column}}
+
+/* VELNORA Admin dashboard refresh */
+:root{--ink:#191916;--gold:#c7a96b;--gold-light:#e9dcc0;--paper:#f5f3ed;--card:#fffefa;--muted:#777268;--line:#e9e3d8;--green:#356b45;--red:#8b3535}
+body{background:var(--paper);color:var(--ink);font-family:Arial,Tahoma,sans-serif}
+.top{min-height:68px;padding:16px clamp(16px,4vw,52px);background:var(--ink);border-bottom:1px solid rgba(199,169,107,.35);align-items:center}
+.top strong{letter-spacing:1.5px;font-size:17px}.top a{font-size:13px}
+.wrap{max-width:1500px;margin:26px auto;padding:0 clamp(12px,2.5vw,34px)}
+.wrap>h1{font-size:clamp(23px,3vw,32px);margin:0 0 8px;letter-spacing:-.5px}
+.wrap>p{color:var(--muted);margin:0 0 22px;font-size:14px}
+#login.panel{max-width:620px;margin:32px auto;padding:clamp(20px,4vw,34px);border-radius:16px;box-shadow:0 12px 35px rgba(25,25,22,.06)}
+.panel{background:var(--card);border:1px solid var(--line);padding:clamp(16px,2vw,24px);margin:0;border-radius:14px;box-shadow:0 5px 20px rgba(25,25,22,.035);min-width:0}
+.panel h2{font-size:19px;line-height:1.45;margin:0 0 12px}
+.panel p{color:var(--muted);line-height:1.8}
+.grid{gap:14px}
+.field label{font-size:13px;font-weight:700;color:#49463f}
+.field input,.field select,.field textarea{width:100%;min-height:44px;padding:11px 13px;border:1px solid #ded8cd;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid rgba(199,169,107,.35);border-color:var(--gold)}
+.btn{border-radius:8px;padding:10px 16px;font-weight:700;font-size:13px;transition:transform .15s,opacity .15s}
+.btn:hover{opacity:.9;transform:translateY(-1px)}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.yes{background:var(--green)}.no{background:var(--red)}
+.summary-card{background:linear-gradient(145deg,#fffefa,#f7f2e7);border:1px solid #e8dfcc;border-radius:12px;padding:18px}
+.summary-card strong{font-size:clamp(22px,2.5vw,29px);color:var(--ink);font-variant-numeric:tabular-nums}
+.summary-card span{font-size:12px;color:var(--muted)}
+.item{padding:14px 4px;border-bottom:1px solid #eee9df}
+.item:last-child{border-bottom:0}
+.status{border-radius:9px;background:#f4efe4;line-height:1.7}
+.admin-shell{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}
+.admin-sidebar{position:sticky;top:16px;background:var(--ink);color:#fff;border:1px solid rgba(199,169,107,.25);border-radius:16px;padding:18px 12px;box-shadow:0 12px 28px rgba(25,25,22,.1)}
+.admin-side-brand{padding:8px 12px 18px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:12px}
+.admin-side-brand strong{display:block;color:var(--gold);font-size:15px;letter-spacing:1.3px}
+.admin-side-brand small{display:block;color:#c9c5bc;margin-top:7px;font-size:11px}
+.admin-nav{display:grid;gap:5px}
+.admin-nav a{display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:9px;color:#e9e5dc;text-decoration:none;font-size:13px;transition:background .15s,color .15s}
+.admin-nav a:hover,.admin-nav a.active{background:rgba(199,169,107,.16);color:#f0d9a8}
+.admin-nav a.active{box-shadow:inset -3px 0 var(--gold)}
+.admin-main{min-width:0;display:grid;gap:20px}
+.admin-mainbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:17px 20px;background:#fffefa;border:1px solid var(--line);border-radius:13px}
+.admin-mainbar strong{font-size:14px}.admin-mainbar .admin-actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-section{display:grid;gap:14px;scroll-margin-top:20px}
+.admin-section-head{display:flex;align-items:center;gap:10px;padding:0 3px}
+.admin-section-head span{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:1px}
+.admin-section-head h2{font-size:17px;margin:0}
+.admin-section-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.admin-section-grid>.panel{height:100%}
+.admin-section-grid>.panel:first-child:last-child{grid-column:1/-1}
+.admin-section[data-section="overview"] .admin-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#adminNotifications{margin:0}
+#supportThread{max-height:480px;overflow:auto}
+.visitors-fullscreen{z-index:10000}
+@media(max-width:900px){
+ .admin-shell{grid-template-columns:1fr;gap:14px}
+ .admin-sidebar{position:static;padding:12px;border-radius:12px}
+ .admin-side-brand{padding:4px 8px 10px;margin-bottom:8px}
+ .admin-nav{display:flex;overflow-x:auto;gap:6px;padding-bottom:3px;scrollbar-width:thin}
+ .admin-nav a{white-space:nowrap;flex:0 0 auto;padding:10px 12px}
+ .admin-nav a.active{box-shadow:inset 0 -3px var(--gold)}
+ .admin-section-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+ .wrap{margin:18px auto}
+ .admin-main{gap:16px}
+ .admin-mainbar{padding:14px}
+ .admin-section-grid,.admin-section[data-section="overview"] .admin-section-grid{grid-template-columns:1fr}
+ .panel{padding:16px}
+ .summary-card{padding:14px}
+ .admin-section-head h2{font-size:16px}
+ .grid{grid-template-columns:1fr}
+ #supportThread{max-height:360px}
+}
 </style><meta name="robots" content="noindex,nofollow"></head><body><header class="top"><strong>VELNORA · ADMIN</strong><a href="index.html">العودة للمتجر</a></header><main class="wrap"><h1>لوحة إدارة المنصة</h1><p>مراجعة طلبات المتاجر والمنتجات قبل ظهورها للعملاء.</p><div id="msg" class="status hidden"></div>
 <section id="login" class="panel"><h2>دخول الإدارة</h2><form id="loginForm" class="grid"><div class="field"><label>البريد الإلكتروني</label><input id="email" type="email" required></div><div class="field"><label>كلمة المرور</label><input id="password" type="password" required></div><button class="btn" type="submit">دخول</button></form><small>يلزم حساب تم تعيين صلاحية admin له في قاعدة البيانات.</small></section>
 <section id="dash" class="hidden"><div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap"><strong id="who"></strong><div><button id="notificationToggle" class="btn" type="button" aria-expanded="false" aria-controls="adminNotifications">🔔 الإشعارات <span id="healthUnread" style="display:none;background:#a33;color:#fff;border-radius:12px;padding:2px 7px;font-size:12px">0</span></button><button id="logout" class="btn">خروج</button></div></div><section id="adminNotifications" class="panel hidden" aria-live="polite"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h2 style="margin:0">تنبيهات حالة الموقع</h2><button id="healthCheckNow" class="btn" type="button">فحص الآن</button></div><p id="healthSummary" style="color:#777;font-size:13px">لم يبدأ الفحص بعد.</p><div id="healthResults"></div><div id="healthAlertList" style="margin-top:12px"></div></section><div class="panel"><h2>إحصائيات زوار الموقع</h2><p style="color:#777;font-size:13px">عدد المتصفحات التي زارت المتجر، مع تحديث النشاط خلال آخر 5 دقائق.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px"><div class="summary-card"><span>إجمالي الزوار</span><strong id="visitorTotal">—</strong></div><div class="summary-card"><span>زوار اليوم</span><strong id="visitorToday">—</strong></div><div class="summary-card"><span>نشطون الآن</span><strong id="visitorActive">—</strong></div></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-top:16px"><div class="summary-card"><h3 style="margin:0 0 10px">أكثر البلدان زيارةً</h3><div id="visitorCountries">جارٍ التحميل...</div></div><div class="summary-card"><h3 style="margin:0 0 10px">أكثر محافظات مصر زيارةً</h3><div id="visitorGovernorates">جارٍ التحميل...</div></div></div><p style="font-size:11px;color:#777;line-height:1.8">الموقع الجغرافي تقريبي ويُستنتج من عنوان الاتصال بواسطة Vercel؛ لا نخزن عنوان IP أو الموقع الدقيق. قد لا تتوفر المحافظة لبعض الزوار.</p><button id="refreshVisitors" class="btn" type="button" onclick="loadVisitorStats()">تحديث الإحصائيات</button><small id="visitorUpdated" style="color:#777"></small></div>
@@ -16,6 +86,50 @@
 <script>
 const SB='https://cnrpialsgpkeowqybmur.supabase.co',KEY='sb_publishable__vGDkXenHxwVBGUtCIjyNg_TjLjt-AZ';let token='',user=null;
 const $=x=>document.getElementById(x);
+function arrangeAdminDashboard(){
+ const dash=$('dash');if(dash.dataset.arranged==='yes')return;
+ const fullscreen=$('visitorsFullscreen');if(fullscreen)document.body.appendChild(fullscreen);
+ const direct=[...dash.children];
+ const statusPanel=direct.find(el=>el.querySelector&&el.querySelector('#who'));
+ const notice=direct.find(el=>el.id==='adminNotifications');
+ const panels=direct.filter(el=>el.classList&&el.classList.contains('panel')&&el!==statusPanel&&el!==notice);
+ const sectionDefs=[
+  {id:'overview',title:'نظرة عامة والزوار',icon:'◈',match:t=>t.includes('إحصائيات زوار الموقع')||t.includes('الزوار النشطون الآن')},
+  {id:'catalog',title:'المنتجات والمخزون',icon:'◇',match:t=>t.includes('إضافة منتج جديد')||t==='المنتجات المعلقة'||t.includes('مراجعة تقييمات العملاء')||t.includes('إدارة المنتجات الموجودة')||t.includes('تنبيهات المخزون المنخفض')},
+  {id:'sellers',title:'البائعون والمتاجر',icon:'♧',match:t=>t==='طلبات البائعين'||t.includes('إدارة المتاجر والبائعين')},
+  {id:'orders',title:'الطلبات والمبيعات',icon:'▤',match:t=>t.includes('تحليلات المبيعات')||t.includes('السلات المتروكة')||t.includes('ملخص الطلبات والمبيعات')||t.startsWith('الطلبات')},
+  {id:'delivery',title:'الشحن والتوصيل',icon:'⌁',match:t=>t.includes('مناطق الشحن والتوصيل')},
+  {id:'marketing',title:'التسويق والكوبونات',icon:'✧',match:t=>t==='كوبونات الخصم'},
+  {id:'support',title:'خدمة العملاء',icon:'◌',match:t=>t.includes('دردشة العملاء')}
+ ];
+ const shell=document.createElement('div');shell.className='admin-shell';
+ const sidebar=document.createElement('aside');sidebar.className='admin-sidebar';
+ sidebar.innerHTML='<div class="admin-side-brand"><strong>VELNORA</strong><small>مركز إدارة المنصة</small></div><nav class="admin-nav" aria-label="أقسام لوحة الإدارة"></nav>';
+ const nav=sidebar.querySelector('.admin-nav');
+ const main=document.createElement('div');main.className='admin-main';
+ if(statusPanel){statusPanel.classList.add('admin-mainbar');const actions=statusPanel.querySelector('#logout')?.parentElement;if(actions)actions.classList.add('admin-actions');main.appendChild(statusPanel)}
+ if(notice)main.appendChild(notice);
+ sectionDefs.forEach((def,index)=>{
+  const matched=panels.filter(panel=>{const h=panel.querySelector('h2');const title=(h?.textContent||'').trim();return def.match(title)});
+  if(!matched.length)return;
+  const section=document.createElement('section');section.className='admin-section';section.id='admin-'+def.id;section.dataset.section=def.id;
+  const head=document.createElement('div');head.className='admin-section-head';head.innerHTML='<span>'+def.icon+'</span><h2>'+def.title+'</h2>';section.appendChild(head);
+  const grid=document.createElement('div');grid.className='admin-section-grid';
+  matched.forEach(panel=>{grid.appendChild(panel);const pos=panels.indexOf(panel);if(pos>=0)panels.splice(pos,1)});
+  section.appendChild(grid);main.appendChild(section);
+  const link=document.createElement('a');link.href='#admin-'+def.id;link.innerHTML='<span aria-hidden="true">'+def.icon+'</span><span>'+def.title+'</span>';
+  link.addEventListener('click',()=>{nav.querySelectorAll('a').forEach(a=>a.classList.remove('active'));link.classList.add('active')});nav.appendChild(link);
+ });
+ if(panels.length){
+  const section=document.createElement('section');section.className='admin-section';section.id='admin-other';
+  const head=document.createElement('div');head.className='admin-section-head';head.innerHTML='<span>＋</span><h2>أقسام أخرى</h2>';section.appendChild(head);
+  const grid=document.createElement('div');grid.className='admin-section-grid';panels.forEach(p=>grid.appendChild(p));section.appendChild(grid);main.appendChild(section);
+ }
+ shell.append(sidebar,main);dash.appendChild(shell);dash.dataset.arranged='yes';
+ const first=nav.querySelector('a');if(first)first.classList.add('active');
+ const sections=[...main.querySelectorAll('.admin-section')];
+ if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){nav.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id))}})},{rootMargin:'-18% 0px -68% 0px'});sections.forEach(section=>observer.observe(section))}
+}
 function message(t,bad=false){$('msg').textContent=t;$('msg').className='status'+(bad?'':'');}
 async function api(path,method='GET',body=null){const h={'apikey':KEY};if(token)h.Authorization='Bearer '+token;if(body){h['Content-Type']='application/json';h.Prefer='return=representation'}const r=await fetch(SB+path,{method,headers:h,body:body?JSON.stringify(body):undefined});const t=await r.text();let d;try{d=t?JSON.parse(t):null}catch{d=t}if(!r.ok)throw Error(d?.message||d?.hint||'تعذر تنفيذ العملية');return d}
 function visitorList(items,labeler,empty){if(!Array.isArray(items)||!items.length)return '<small style="color:#777">'+empty+'</small>';return '<ol style="margin:0;padding:0 22px 0 0">'+items.map(x=>'<li style="padding:6px 0;border-bottom:1px solid #e8e2d7;display:flex;justify-content:space-between;gap:10px"><span>'+esc(labeler(x.code))+'</span><strong>'+Number(x.count||0).toLocaleString('ar-EG')+'</strong></li>').join('')+'</ol>'}
@@ -86,7 +200,7 @@ function closeVisitorsFullscreen(){
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('visitorsFullscreen')?.classList.contains('hidden'))closeVisitorsFullscreen()});
 
 function localDateTimeValue(value){if(!value)return '';const d=new Date(value);if(!Number.isFinite(d.getTime()))return '';d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,16)}
-$('loginForm').onsubmit=async e=>{e.preventDefault();try{const a=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value,password:$('password').value});token=a.access_token;user=a.user;const p=await api('/rest/v1/profiles?select=role&id=eq.'+user.id);if(!p.length||p[0].role!=='admin')throw Error('هذا الحساب ليس لديه صلاحية إدارة.');$('login').classList.add('hidden');$('dash').classList.remove('hidden');$('who').textContent='تم تسجيل الدخول كمسؤول';await load();await loadVisitorStats();await loadActiveVisitors();await runHealthChecks();if(window.healthCheckTimer)clearInterval(window.healthCheckTimer);window.healthCheckTimer=setInterval(runHealthChecks,60000);if(window.visitorStatsTimer)clearInterval(window.visitorStatsTimer);window.visitorStatsTimer=setInterval(()=>{if(!$('dash').classList.contains('hidden')){loadVisitorStats();loadActiveVisitors()}},60000)}catch(e){message(e.message,true)}};
+$('loginForm').onsubmit=async e=>{e.preventDefault();try{const a=await api('/auth/v1/token?grant_type=password','POST',{email:$('email').value,password:$('password').value});token=a.access_token;user=a.user;const p=await api('/rest/v1/profiles?select=role&id=eq.'+user.id);if(!p.length||p[0].role!=='admin')throw Error('هذا الحساب ليس لديه صلاحية إدارة.');$('login').classList.add('hidden');$('dash').classList.remove('hidden');$('who').textContent='تم تسجيل الدخول كمسؤول';arrangeAdminDashboard();await load();await loadVisitorStats();await loadActiveVisitors();await runHealthChecks();if(window.healthCheckTimer)clearInterval(window.healthCheckTimer);window.healthCheckTimer=setInterval(runHealthChecks,60000);if(window.visitorStatsTimer)clearInterval(window.visitorStatsTimer);window.visitorStatsTimer=setInterval(()=>{if(!$('dash').classList.contains('hidden')){loadVisitorStats();loadActiveVisitors()}},60000)}catch(e){message(e.message,true)}};
 async function loadManagedSellers(){
  const rows=await api('/rest/v1/sellers?select=id,user_id,store_name,governorate,status,created_at&order=created_at.desc&limit=300');
  const labels={pending:'قيد المراجعة',approved:'معتمد',rejected:'مرفوض',suspended:'موقوف مؤقتًا'};
