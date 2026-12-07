@@ -30,6 +30,7 @@ VELNORA brings together product discovery across multiple shopping categories. P
 ## VELNORA shopping experience
 - Product discovery across fashion, beauty and personal care, accessories, and lifestyle.
 - Product comparison, wishlist, and recently viewed tools help shoppers organize choices.
+- VELNORA MATCH is a guided discovery tool: shoppers choose a category and budget to see a shortlist filtered by currently available products.
 - A gift-finder section and cross-category suggestions support product discovery.
 - Customer reward points are available subject to account eligibility and current program rules.
 - Product reviews are tied to delivered-order eligibility rules; do not invent ratings or review counts.
