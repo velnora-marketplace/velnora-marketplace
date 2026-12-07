@@ -42,6 +42,10 @@ module.exports = async function handler(req, res) {
       { loc: SITE + '/', priority: '1.0', changefreq: 'daily' },
       { loc: SITE + '/about.html', priority: '0.6', changefreq: 'monthly' },
       { loc: SITE + '/brand-profile.html', priority: '0.8', changefreq: 'monthly' },
+      { loc: SITE + '/category-fashion.html', priority: '0.7', changefreq: 'weekly' },
+      { loc: SITE + '/category-beauty.html', priority: '0.7', changefreq: 'weekly' },
+      { loc: SITE + '/category-accessories.html', priority: '0.7', changefreq: 'weekly' },
+      { loc: SITE + '/category-lifestyle.html', priority: '0.7', changefreq: 'weekly' },
       ...products
         .filter(product => product && product.id !== undefined && product.id !== null)
         .map(product => ({
