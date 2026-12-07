@@ -113,9 +113,20 @@ module.exports = async function handler(req, res) {
     html = updateTag(html, 'ogUrl', 'content', url);
     html = updateTag(html, 'canonicalUrl', 'href', url);
     html = updateTag(html, 'productRobots', 'content', 'index,follow');
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'الرئيسية', item: SITE + '/' },
+        { '@type': 'ListItem', position: 2, name: 'المنتجات', item: SITE + '/#products' },
+        { '@type': 'ListItem', position: 3, name, item: url }
+      ]
+    };
     const safeSchema = JSON.stringify(schema).split('<').join(String.fromCharCode(92) + 'u003c');
+    const safeBreadcrumb = JSON.stringify(breadcrumbSchema).split('<').join(String.fromCharCode(92) + 'u003c');
     html = html.replace('</head>', '<script type="application/ld+json" id="productJsonLd">' +
-      safeSchema + '</script></head>');
+      safeSchema + '</script><script type="application/ld+json" id="breadcrumbJsonLd">' +
+      safeBreadcrumb + '</script></head>');
 
     res.statusCode = 200;
     if (req.method === 'HEAD') return res.end();
