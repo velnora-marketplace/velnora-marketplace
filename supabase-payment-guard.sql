@@ -27,3 +27,11 @@ create trigger trg_guard_wallet_order_progression
 before update of status on public.orders
 for each row
 execute function public.guard_wallet_order_progression();
+
+-- Trigger functions are invoked by their installed triggers, not as public RPCs.
+-- Remove direct API execution rights while preserving trigger behavior.
+revoke execute on function public.restore_order_resources_on_cancel()
+  from public, anon, authenticated;
+
+revoke execute on function public.guard_wallet_order_progression()
+  from public, anon, authenticated;
