@@ -35,3 +35,37 @@ revoke execute on function public.restore_order_resources_on_cancel()
 
 revoke execute on function public.guard_wallet_order_progression()
   from public, anon, authenticated;
+
+
+-- Fail-closed administrator authorization for payment confirmation.
+-- current_user_role() returns NULL when an authenticated user has no profile row.
+-- Using <> 'admin' would evaluate to NULL and PL/pgSQL IF would not reject it.
+-- IS DISTINCT FROM rejects both non-admin and NULL roles.
+create or replace function public.admin_confirm_order_payment(p_order_id bigint)
+returns jsonb
+language plpgsql
+security definer
+set search_path to ''
+as $function$
+declare
+  v_order public.orders%rowtype;
+begin
+  if auth.uid() is null or public.current_user_role() is distinct from 'admin' then
+    raise exception 'غير مصرح: تأكيد الدفع متاح للإدارة فقط.';
+  end if;
+
+  select * into v_order from public.orders where id=p_order_id for update;
+  if not found then raise exception 'الطلب غير موجود.'; end if;
+  if v_order.payment_method <> 'wallet_transfer' then
+    raise exception 'طريقة دفع الطلب ليست أورنج كاش.';
+  end if;
+  if v_order.payment_status='paid' then
+    return jsonb_build_object('id',v_order.id,'payment_status','paid');
+  end if;
+  if v_order.payment_status not in ('awaiting_confirmation','transfer_reported') then
+    raise exception 'حالة الدفع الحالية لا تسمح بالتأكيد.';
+  end if;
+  update public.orders set payment_status='paid' where id=p_order_id;
+  return jsonb_build_object('id',p_order_id,'payment_status','paid');
+end;
+$function$;
